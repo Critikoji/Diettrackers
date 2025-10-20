@@ -22,14 +22,14 @@ Thrice
 
 Result
 > ```
-> Your identification has been saved in /c/Users/<name>/.ssh/id_ed23219
+> Your identification has been saved  in /c/Users/<name>/.ssh/id_ed23219
 > `Your public key has been saved in /c/Users/<name>/.ssh/id_ed23219.pub
 > The key fingerprint is:
 > SHA256:e6RA+6co3KFteVEq3WycI7qT5KsmxdjOmDov <name@username>`
 > The key's randomart image is:  
 > +--[ED23219 256]--+  
 >| . .oE           |  
->|o +ooo           |  
+>|o +ooo           | 
 >|.*.=o .          |  
 >|+o=  . .         |  
 >|Oo    o S .      |  
@@ -48,7 +48,7 @@ Here's an example
 
 Once you get there you should see a **file** with an id or a name and a **Microsoft Publisher file** with the same name. Click on the **file** and open it via **Notepad** or any other available txt formats.
 
-If you notice that the text does not include a `ssh-` then it will not work when you add it unto gitlab. In short if it looks like this with no signature it will not renew
+If you notice that the text does not include a `ssh-` signature then it will not work when you add it unto gitlab. In short if it looks like this with no signature it will not renew
 
 ```
 -----BEGIN OPENSSH PRIVATE KEY-----
