@@ -174,13 +174,13 @@ Fortunately this is a simple fix!
 
 1. Go to the terminal you can do this by clicking on **Terminal** section or using the shortcut ``Ctrl + '``
 2. Then copy the path of the folder you used to clone your repository. You can do this on VSCode by: **Open Folder** >> Right click on the folder >> **Copy as Path**
-3. Then write `cd` and paste the folder path
+3. Then write `cd` and paste the folder path e.g.: `cd "C:\Users\<name>\Downloads\<name of folder where you cloned your repository>"`   
 4. Then write the command `git.init` to initialise
 5. And finally write the command `git config --global user.name "<your essex username>"`   
 e.g. For somebody name **Tom Brady** it should be written like this   
 `git config --global user.name "tb27812"`
 
-It should be working after that! If not set tthe email with the same format but this time use your full essex email. Here is the syntax
+It should be working after that! If not set the email with the same format but this time use your full essex email. Here is the syntax
 
 `git config --global user.email "<your essex email>"`   
 
