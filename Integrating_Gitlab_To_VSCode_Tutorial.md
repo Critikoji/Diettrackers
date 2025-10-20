@@ -112,10 +112,10 @@ Well done, If you've managed to make it far you're nearly there. Here are the fi
 
 ### Cloning Repository
 1. Open **VSCode** 
-2. Click **Extensions** and download **GitLab Workflow**
+2. Click **Extensions** and download **GitLab Workflow**  
 <a href="https://ibb.co/HLjfqdr7"><img src="https://i.ibb.co/6ck7FB4Y/image-2025-10-20-003020617.png" alt="image-2025-10-20-003020617" border="0"></a>  
 3. Click on the logo at the bottom of the page and then click on **Authenticate to GitLab Instance**  
-<a href="https://ibb.co/d01tGC7W"><img src="https://i.ibb.co/gMHdzq6j/image-2025-10-20-003227429.png" alt="image-2025-10-20-003227429" border="0" width=200></a>   
+<a href="https://ibb.co/d01tGC7W"><img src="https://i.ibb.co/gMHdzq6j/image-2025-10-20-003227429.png" alt="image-2025-10-20-003227429" border="0" width=200></a>     
 4. Click on **Manually enter instance URL**  
 5. Write our GitLab link which is `cseegit.essex.ac.uk`  
 6. Click on **Enter an existing token** and paste the token I told you to copy and keep somewhere safe in the **Access Key** section  
