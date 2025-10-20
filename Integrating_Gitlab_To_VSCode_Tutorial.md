@@ -184,4 +184,23 @@ It should be working after that! If not set the email with the same format but t
 
 `git config --global user.email "<your essex email>"`   
 
-# You're welcome :)
+### Completing Week 3 Task
+1. Go to the `collaboration.txt` file and write the following format:   
+`"Student XXX was here.  Date and time.  Merge conflicts encountered: none"`
+
+Example:  
+`Kelvin Quaye was here.  19/10/2025 22:34  Merge conflicts encountered: none`
+
+2. Go to Tuleap >> **Backlog** and you should see the task `Familiarise with command-line cseegit
+`
+3. Click on the dropdown button below the task or the "v"
+4. Find your name and task and set status to **Done**
+    * It could be additionally useful if you can show screnshots of completing the task
+That should be all for this week 
+
+### Optional - Log your contributions in the Team Effort Log Weekly
+* Go back to CSEE GitLab >> **MVP_Report**  >> **TeamEffortLog** and follow it's given format:
+    * It would save you time from having to log everything last minute and end up forgetting certain things
+
+
+
