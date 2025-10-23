@@ -22,14 +22,14 @@ Thrice
 
 Result
 > ```
-> Your identification has been saved in /c/Users/<name>/.ssh/id_ed23219
+> Your identification has been saved  in /c/Users/<name>/.ssh/id_ed23219
 > `Your public key has been saved in /c/Users/<name>/.ssh/id_ed23219.pub
 > The key fingerprint is:
 > SHA256:e6RA+6co3KFteVEq3WycI7qT5KsmxdjOmDov <name@username>`
 > The key's randomart image is:  
 > +--[ED23219 256]--+  
 >| . .oE           |  
->|o +ooo           |  
+>|o +ooo           | 
 >|.*.=o .          |  
 >|+o=  . .         |  
 >|Oo    o S .      |  
@@ -48,7 +48,7 @@ Here's an example
 
 Once you get there you should see a **file** with an id or a name and a **Microsoft Publisher file** with the same name. Click on the **file** and open it via **Notepad** or any other available txt formats.
 
-If you notice that the text does not include a `ssh-` then it will not work when you add it unto gitlab. In short if it looks like this with no signature it will not renew
+If you notice that the text does not include a `ssh-` signature then it will not work when you add it unto gitlab. In short if it looks like this with no signature it will not renew
 
 ```
 -----BEGIN OPENSSH PRIVATE KEY-----
@@ -112,10 +112,10 @@ Well done, If you've managed to make it far you're nearly there. Here are the fi
 
 ### Cloning Repository
 1. Open **VSCode** 
-2. Click **Extensions** and download **GitLab Workflow**
+2. Click **Extensions** and download **GitLab Workflow**  
 <a href="https://ibb.co/HLjfqdr7"><img src="https://i.ibb.co/6ck7FB4Y/image-2025-10-20-003020617.png" alt="image-2025-10-20-003020617" border="0"></a>  
 3. Click on the logo at the bottom of the page and then click on **Authenticate to GitLab Instance**  
-<a href="https://ibb.co/d01tGC7W"><img src="https://i.ibb.co/gMHdzq6j/image-2025-10-20-003227429.png" alt="image-2025-10-20-003227429" border="0" width=200></a>   
+<a href="https://ibb.co/d01tGC7W"><img src="https://i.ibb.co/gMHdzq6j/image-2025-10-20-003227429.png" alt="image-2025-10-20-003227429" border="0" width=200></a>     
 4. Click on **Manually enter instance URL**  
 5. Write our GitLab link which is `cseegit.essex.ac.uk`  
 6. Click on **Enter an existing token** and paste the token I told you to copy and keep somewhere safe in the **Access Key** section  
@@ -174,14 +174,33 @@ Fortunately this is a simple fix!
 
 1. Go to the terminal you can do this by clicking on **Terminal** section or using the shortcut ``Ctrl + '``
 2. Then copy the path of the folder you used to clone your repository. You can do this on VSCode by: **Open Folder** >> Right click on the folder >> **Copy as Path**
-3. Then write `cd` and paste the folder path
+3. Then write `cd` and paste the folder path e.g.: `cd "C:\Users\<name>\Downloads\<name of folder where you cloned your repository>"`   
 4. Then write the command `git.init` to initialise
 5. And finally write the command `git config --global user.name "<your essex username>"`   
 e.g. For somebody name **Tom Brady** it should be written like this   
 `git config --global user.name "tb27812"`
 
-It should be working after that! If not set tthe email with the same format but this time use your full essex email. Here is the syntax
+It should be working after that! If not set the email with the same format but this time use your full essex email. Here is the syntax
 
 `git config --global user.email "<your essex email>"`   
 
-# You're welcome :)
+### Completing Week 3 Task
+1. Go to the `collaboration.txt` file and write the following format:   
+`"Student XXX was here.  Date and time.  Merge conflicts encountered: none"`
+
+Example:  
+`Kelvin Quaye was here.  19/10/2025 22:34  Merge conflicts encountered: none`
+
+2. Go to Tuleap >> **Backlog** and you should see the task `Familiarise with command-line cseegit
+`
+3. Click on the dropdown button below the task or the "v"
+4. Find your name and task and set status to **Done**
+    * It could be additionally useful if you can show screnshots of completing the task
+That should be all for this week 
+
+### Optional - Log your contributions in the Team Effort Log Weekly
+* Go back to CSEE GitLab >> **MVP_Report**  >> **TeamEffortLog** and follow it's given format:
+    * It would save you time from having to log everything last minute and end up forgetting certain things
+
+
+
