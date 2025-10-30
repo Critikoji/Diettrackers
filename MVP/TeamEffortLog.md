@@ -30,6 +30,10 @@ Line seperator will be deleted once everyone inputs their detail here
 ### Sprint 1 (University Week 2-4):
 * *Completed the moodle exercise command-line quiz. It was set and completed on Sprint 1. It took 20 minutes. Additionally learned to integrate GitLab to both the command line and VSCode IDE (https://csee-tuleap.essex.ac.uk/plugins/tracker/?aid=5706)* 
 
+## Oluwasetemi D Bamidele
+
+### Sprint 1 (University Week 2-4):
+* *Completed the moodle exercise command-line quiz. It was set and completed on Sprint 1. It took 20 minutes. Additionally learned to integrate GitLab to both the command line and VSCode IDE (https://csee-tuleap.essex.ac.uk/plugins/tracker/?aid=5706)* 
 
 
 
