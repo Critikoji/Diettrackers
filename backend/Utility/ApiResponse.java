@@ -1,0 +1,1 @@
+// handles how the API responds to requests
