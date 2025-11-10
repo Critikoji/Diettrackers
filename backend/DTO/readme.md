@@ -3,6 +3,8 @@
 
 ### Update log:
 
+**10th Nov:** Started coding in UserRequest.java & FoodRequest.java, just needs the setters and getters. 
+**Changes made by:** Olivia
 
 **9th Nov:** added readme.md, which is a file about the info of the folder & will be used as an update log purely for this section. 
 **Changes made by:** Olivia
