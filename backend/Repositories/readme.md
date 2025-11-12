@@ -8,7 +8,7 @@
 **Changes made by:** Olivia
 
 **12 Nov:** add 3 new repositories in correspondance to the schema. Changes are welcome! 
-**Changes by:** Kelvin**
+**Changes by:** Kelvin
 
 **Created:** 6th November 2025
 
