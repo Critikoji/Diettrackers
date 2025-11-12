@@ -10,3 +10,5 @@ import java.util.List;
 public interface UserRespository extends JpaRepository<FoodModel, Long>{
     List<FoodModel> findByUser(UserModel user); // can change as necessary when FoodModel/UserModel is done! 
 }
+
+// will be fixed, I'm aware of the errors! :)

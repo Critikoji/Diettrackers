@@ -7,3 +7,6 @@ import java.util.Optional;
 public interface UserRespository extends JpaRepository<UserModel, Long>{
     Optional<UserModel> findByEmail(String email); // again just awaiting UserModel to be done and we can make adjustments as necessary :) 
 }
+
+
+// will be fixed, I'm aware of the errors! :)
