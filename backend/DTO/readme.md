@@ -3,6 +3,9 @@
 
 ### Update log:
 
+**11th Nov:** Setters & getters done for FoodRequest.java & UserRequest.java - consider these done :)
+**Changes made by:** Olivia
+
 **10th Nov:** Started coding in UserRequest.java & FoodRequest.java, just needs the setters and getters. 
 **Changes made by:** Olivia
 
