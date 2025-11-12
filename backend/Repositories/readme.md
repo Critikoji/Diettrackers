@@ -7,6 +7,8 @@
 **9th Nov:** added readme.md, which is a file about the info of the folder & will be used as an update log purely for this section. 
 **Changes made by:** Olivia
 
+**12 Nov:** add 3 new repositories in correspondance to the schema. Changes are welcome!
+
 **Created:** 6th November 2025
 
 ---
