@@ -7,7 +7,7 @@ public class UserModel {
 
     private int userid;
     private String username;
-    private String passwordHash;
+    private String passwordHash; //this is 
     private String gender;
     private LocalDate dateOfBirth;
     private double height; // in centimeters
