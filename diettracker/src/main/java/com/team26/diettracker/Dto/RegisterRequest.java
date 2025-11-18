@@ -21,10 +21,10 @@ public class RegisterRequest{
     }
 
 
-    public String getPassword(){
+    public String getPasswordHash(){
         return password;
     }
-    public void setPassword(String password){
+    public void setPasswordHash(String password){
         this.password = password;
     }
 

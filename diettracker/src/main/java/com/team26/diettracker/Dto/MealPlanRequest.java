@@ -1,13 +1,13 @@
 package com.team26.diettracker.Dto;
 
-public class MealIPlanRequest {
-    private int userId; // not sure if we need this, so feel free to remove
+public class MealPlanRequest{
+    private int userId; 
     private String planName;
     private String description;
 
     // followed the second screenshot provided in the discord of the tables, but feel free to make changes. - Olivia
 
-    public MealIPlanRequest(){}
+    public MealPlanRequest(){}
 
     public int getUserId(){
         return userId;

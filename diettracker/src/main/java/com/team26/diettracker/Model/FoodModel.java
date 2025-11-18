@@ -4,7 +4,7 @@ public class FoodModel {
 
     private int foodId;
 
-    private String name;
+    private String foodName;
     private double calories;
     private double protein;
     private double carbs;
@@ -12,13 +12,17 @@ public class FoodModel {
     private double sugar;
     private double fiber;
     private double sodium;
+    private double potassium;
+    private double servingSize;
+    private String category;
+    private String servingUnit;
 
     //constructors for the JPA entity
     public FoodModel() {}
 
-    public FoodModel(String name, double calories, double protein, double carbs,
+    public FoodModel(String foodName, double calories, double protein, double carbs,
                      double fat, double sugar, double fiber, double sodium) {
-        this.name = name;
+        this.foodName = foodName;
         this.calories = calories;
         this.protein = protein;
         this.carbs = carbs;
@@ -37,12 +41,12 @@ public class FoodModel {
         this.foodId = foodId;
     }
 
-    public String getName() {
-        return name;
+    public String getFoodName() {
+        return foodName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setFoodName(String foodName) {
+        this.foodName = foodName;
     }
 
     public double getCalories() {
@@ -67,6 +71,14 @@ public class FoodModel {
 
     public void setCarbs(double carbs) {
         this.carbs = carbs;
+    }
+
+    public double getPotassium() {
+        return potassium;
+    }
+
+    public void setPotassium(double potassium) {
+        this.potassium = potassium;
     }
 
     public double getFat() {
@@ -99,5 +111,26 @@ public class FoodModel {
 
     public void setSodium(double sodium) {
         this.sodium = sodium;
+    }
+
+    public double getservingSize(){
+        return servingSize;
+    }
+    public void setservingSize(double servingSize){
+        this.servingSize = servingSize;
+    }
+
+    public String getservingUnit(){
+        return servingUnit;
+    }
+    public void setservingUnit(String servingUnit){
+        this.servingUnit = servingUnit;
+    }
+
+    public String getCategory(){
+        return category;
+    }
+    public void setCategory(String category){
+        this.category = category;
     }
 }

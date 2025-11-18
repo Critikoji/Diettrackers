@@ -1,11 +1,95 @@
 package com.team26.diettracker.Repositories;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-
+import com.team26.diettracker.DB.lib.DBConnection;
+import com.team26.diettracker.Dto.MealPlanRequest;
 import com.team26.diettracker.Model.MealPlanModel;
 
-@Repository
-public interface MealPlanRepository extends JpaRepository<MealPlanModel, Integer> {
-    // add any quieries here :/
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+// create meal plan (returns generated id)
+public class MealPlanRepository{
+    public boolean createMealPlan(MealPlanRequest req){
+        String sql = "INSERT INTO DietPlan (user_id, plan_name, description, time_created)" + "VALUES (?,?,?, NOW())";
+
+        try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+
+            stmt.setInt(1, req.getUserId());
+            stmt.setString(2, req.getPlanName());
+            stmt.setString(3, req.getDescription());
+
+            int affected = stmt.executeUpdate();
+
+            return affected > 0;
+
+        } catch (Exception e){
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    //get plans for a user
+    public List<MealPlanModel> getMealPlansByUser(int userid){
+        List<MealPlanModel> plans = new ArrayList<>();
+
+        String sql = "SELECT * FROM DietPlan WHERE userid = ? ORDER BY time_created DESC";
+
+        try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)){
+
+            stmt.setInt(1,userid);
+            ResultSet rs = stmt.executeQuery();
+
+            while(rs.next()){
+                plans.add(mapPlan(rs));
+            }
+
+        } catch(Exception e){
+            e.printStackTrace();
+        }
+        return plans;
+    }
+
+    // delete a meal plan
+    public boolean deleteMealPlan(int planId){
+        String sql = "DELETE FROM DietPlan WHERE plan_id = ?";
+
+        try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)){
+
+            stmt.setInt(1, planId);
+            return stmt.executeUpdate()>0;
+
+        }catch (Exception e){
+            e.printStackTrace();
+            return false;
+        }
+
+    }
+
+
+
+    public MealPlanModel findById(int id){
+        String sql = "SELECT * FROM DietPlan WHERE plan_id = ?";
+
+        try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)){
+
+            stmt.setInt(1, id);
+            ResultSet rs = stmt.executeQuery();
+
+            if(rs.next()) return mapPlan(rs);
+        } catch(Exception e){
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    private MealPlanModel mapPlan(ResultSet rs) throws SQLException{
+        MealPlanModel plan = new MealPlanModel();
+        plan.setPlanId(rs.getInt("plan_id"));
+        plan.setUserId(rs.getInt("userid"));
+        plan.setPlanName(rs.getString("plan_name"));
+        plan.setDescription(rs.getString("description"));
+        plan.setTimeCreated(rs.getTimestamp("time_created").toLocalDateTime());
+        return plan;
+    }
 }

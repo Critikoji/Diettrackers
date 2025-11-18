@@ -12,6 +12,3 @@ The files in here receive HTTP requests & send responses.
 
 ---
 
-### Bibliography / sources used to help me:
-
-Geeks4Geeks: https://www.geeksforgeeks.org/websites-apps/how-to-use-an-api-the-complete-guide/

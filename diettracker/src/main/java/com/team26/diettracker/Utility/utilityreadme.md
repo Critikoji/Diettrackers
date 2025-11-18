@@ -11,8 +11,3 @@
 **Created:** 6th November 2025
 
 ---
-
-### Bibliography / sources used to help me:
-
-Medium - https://medium.com/@dulanjayasandaruwan1998/the-best-way-to-structure-api-responses-in-spring-boot-23eb6892daab
-*Used for 'Creating a Generic API Response Class', which helped me see a clear outline of what the file needs to look like.*

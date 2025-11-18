@@ -1,6 +1,5 @@
 package com.team26.diettracker.Dto;
 
-//import org.springframework.data.jpa.repository.query.EqlParser.StartContext;
 
 public class GoalRequest {
     private int userId; // not sure if we need this, so feel free to remove
@@ -8,7 +7,8 @@ public class GoalRequest {
     private String nutrient;
     private String startDate;
     private String endDate;
-    private double target;
+    private double targetValue;
+    
 
     public GoalRequest(){}
 
@@ -33,10 +33,10 @@ public class GoalRequest {
         this.nutrient = nutrient;
     }
 
-    public String setStartDate(){
+    public String getStartDate(){
         return startDate;
     }
-    public void getStartDate(String startDate){
+    public void setStartDate(String startDate){
         this.startDate = startDate;
     }
 
@@ -48,9 +48,9 @@ public class GoalRequest {
     }
 
     public double getTarget(){
-        return target;
+        return targetValue;
     }
-    public void setTarget(double target){
-        this.target = target;
+    public void setTarget(double targetValue){
+        this.targetValue = targetValue;
     }
 }
