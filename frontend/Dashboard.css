@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap');
+
+
+.logo {
+    position: relative;
+    top: 30px;
+    text-align: center;
+    z-index: 1;
+    color: #00b500ff;
+    font-weight: bold;
+
+
+
+
+}
+/* Reset all default spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 00%;
+  width: 100%;
+  font-family: "Comfortaa", sans-serif;
+}
+
+/* Add a black background color to the top navigation */
+.topnav {
+    position: relative;
+    top: 50px;
+    background-color: #00b500ff;
+    overflow: hidden;
+  }
+  
+  /* Style the links inside the navigation bar */
+  .topnav a {
+    float: left;
+    color: #f2f2f2;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 17px;
+  }
+  
+  /* Change the color of links on hover */
+  .topnav a:hover {
+    color: black;
+  }
+  
+   /* Dashboard card */
+   .card {
+    margin-top: 210px;
+    margin-left: 380px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    max-width: 300px; 
+    text-align: center;
+  }
+  
+  .title {
+    color: grey;
+    font-size: 18px;
+  }
+  
+  
+  a {
+    text-decoration: none;
+    font-size: 22px;
+    color: black;
+  }
+
+  /* User table */
+
+
+  table {
+    margin-top: -440px;
+    margin-left: 760px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 50%;
+    top: -200px;
+    left: 800px;
+    border: 1px solid #ddd;
+  }
+  
+  th, td {
+    position: relative;
+    text-align: left;
+    padding: 16px;
+  }
+  
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+  
