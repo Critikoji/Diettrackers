@@ -7,10 +7,17 @@ import java.sql.SQLException;
 public class DBConnection {
 /*Implemented Java Driver to add in some database code enquires*/
 /*It will help with fetching the necessary connections within my own MYSQL Playground */
+//updated to match SQL reqiurements
+    private static final String URL = "jdbc:mysql://localhost:3306/dietmanagementdb?useSSL=false&serverTimezone=UTC";
+    private static final String USER = "root";
+    private static final String PASSWORD = "Critikoji123."; 
 
     public static Connection getConnection() throws SQLException, ClassNotFoundException {
-        Class.forName("com.mysql.cj.jdbc.Driver"); 
-        return DriverManager.getConnection(
-            "jdbc:mysql://localhost:3306/dietmanagementdb", "root", "Critikoji123"); /* */
+        try{
+            return DriverManager.getConnection(URL, USER, PASSWORD);
+        } catch (SQLException e){
+            e.printStackTrace();
+            return null;
         }
+    }
 }

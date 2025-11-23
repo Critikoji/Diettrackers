@@ -4,21 +4,21 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class DiaryEntryRequest {
-    private int entryid;
+    private int entry_id;
     private int userid; // linked to the user
-    private int foodid; // linked to the food item 
-    private String mealType; // e.g., breakfast, lunch, dinner, snack
+    private int food_id; // linked to the food item 
+    private String meal_type; // e.g., breakfast, lunch, dinner, snack
     private double quantity;
-    private LocalDate entryDate;
+    private LocalDate entry_date;
     private double water_intake_ml; //water intake in milliliters because thay's the same unit as in the database
     private LocalDateTime time_created; // when the entry was created or last updated
 
     // needs the setters and getters :)
-    public int getentryid() {
-        return entryid;
+    public int getEntryID() {
+        return entry_id;
     }
-    public void setentryid(int entryid) {
-        this.entryid = entryid;
+    public void seEntryID(int entry_id) {
+        this.entry_id = entry_id;
     }
 
     public int getuserid() {
@@ -28,32 +28,32 @@ public class DiaryEntryRequest {
         this.userid = userid;
     }
 
-    public int getfoodid() {
-        return foodid;
+    public int getFoodId() {
+        return food_id;
     }
-    public void setfoodid(int foodid) {
-        this.foodid = foodid;
-    }
-
-    public String getmealType() {
-        return mealType;
-    }
-    public void setmealType(String mealType) {
-        this.mealType = mealType;
+    public void setFoodId(int food_id) {
+        this.food_id = food_id;
     }
 
-    public double getquantity() {
+    public String getMealType() {
+        return meal_type;
+    }
+    public void setMealType(String meal_type) {
+        this.meal_type = meal_type;
+    }
+
+    public double getQuantity() {
         return quantity;
     }
-    public void setquantity(double quantity) {
+    public void setQuantity(double quantity) {
         this.quantity = quantity;
     }
 
-    public LocalDate getentryDate() {
-        return entryDate;
+    public LocalDate getEntryDate() {
+        return entry_date;
     }
-    public void setentryDate(LocalDate entryDate) {
-        this.entryDate = entryDate;
+    public void setEntryDate(LocalDate entry_date) {
+        this.entry_date = entry_date;
     }
 
     public double getwater_intake_ml() {

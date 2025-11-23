@@ -1,10 +1,8 @@
 package com.team26.diettracker.Dto;
 
 public class FoodRequest{
-    private int foodid;
+    private int food_id;
     private String foodname;
-    private double servingSize;
-    private double servingUnit;
     private int calories;
     private double protein_g;
     private double carbs_g;
@@ -12,7 +10,6 @@ public class FoodRequest{
     private double potassium_mg; 
     private double fiber_mg;
     private String foodCategory;
-    private String source; 
     
     /*private String mealType; // will this be needed if we're doing the website frontend/dropdown for meal types?
    /* this will go under the meal type as a composite */
@@ -28,10 +25,10 @@ public class FoodRequest{
     private String userid; // use this as a link to the user 
                             
     public int getfoodid() {
-        return foodid;
+        return food_id;
     }
-    public void setfoodid(int foodid) {
-        this.foodid = foodid;
+    public void setfoodid(int food_id) {
+        this.food_id = food_id;
     }
 
     public String getfoodname() {
@@ -40,22 +37,6 @@ public class FoodRequest{
 
     public void setfoodname(String foodname) {
         this.foodname = foodname;
-    }
-
-    public double getservingSize() {
-        return servingSize;
-    }
-
-    public void setservingSize(double servingSize) {
-        this.servingSize = servingSize;
-    }
-
-    public double getservingUnit() {
-        return servingUnit;
-    }
-
-    public void setservingUnit(double servingUnit) {
-        this.servingUnit = servingUnit;
     }
 
     public int getcalories() {
@@ -112,14 +93,6 @@ public class FoodRequest{
 
     public void setfoodCategory(String foodCategory) {
         this.foodCategory = foodCategory;
-    }
-
-    public String getsource() {
-        return source;
-    }
-
-    public void setsource(String source) {
-        this.source = source;
     }
 
     public String getuserid() {

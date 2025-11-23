@@ -1,103 +1,60 @@
-package  com.team26.diettracker.Repositories;
+package com.team26.diettracker.Repositories;
 
-import com.team26.diettracker.DB.lib.DBConnection;
-//import com.team26.diettracker.Dto.FoodRequest;
 import com.team26.diettracker.Model.FoodModel;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+import org.springframework.jdbc.core.RowMapper; //interface for fetching db results
+
+import java.sql.ResultSet;
 import java.util.List;
-import java.util.ArrayList;
-import java.sql.*;
 
-public class FoodRepository{
-    public boolean addFood(FoodModel req){
-        String sql = "INSERT INTO FoodLog (foodname, serving_size, serving_unit, calories, protein_g, fats_g, sugar_g, potassium_mg, fiber_g, category)" + "VALUES(?,?,?,?,?,?,?,?,?,?,?)";
+@Repository
+public class FoodRepository {
+    private final JdbcTemplate jdbc;
 
-        try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)){
-            stmt.setString(1, req.getFoodName());
-            stmt.setDouble(2, req.getservingSize());
-            stmt.setString(3, req.getservingUnit());
-            stmt.setDouble(4, req.getCalories());
-            stmt.setDouble(5, req.getProtein());
-            stmt.setDouble(6, req.getFat());
-            stmt.setDouble(7, req.getSugar());
-            stmt.setDouble(8, req.getPotassium());
-            stmt.setDouble(9, req.getFiber());
-            stmt.setString(10, req.getCategory());
-
-            return stmt.executeUpdate()>0;
-
-        } catch (Exception e){
-            e.printStackTrace();
-            return false;
-        }
+    public FoodRepository(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
     }
 
-    // get food by category
-    public List<FoodModel> getFoodByCategory(String category){
-        List<FoodModel> list = new ArrayList<>();
-        String sql = "SELECT * FROM FoodLog WHERE category = ?";
+    //row mapper for mapping db results
+    private final RowMapper<FoodModel> mapper = (ResultSet rs, int rowNum) -> {
+        FoodModel food = new FoodModel();
+        food.setFoodID(rs.getInt("food_id"));
+        food.setFoodName(rs.getString("foodname"));
+        food.setCalories(rs.getDouble("calories"));
+        food.setProtein(rs.getDouble("protein_g"));
+        food.setCarbs(rs.getDouble("carbs_g"));
+        food.setFat(rs.getDouble("fats_g"));
+        food.setSugar(rs.getDouble("sugar_g"));
+        food.setFiber(rs.getDouble("fiber_g"));
+        food.setPotassium(rs.getDouble("potassium_mg"));
+        food.setCategory(rs.getString("category"));
+        return food;
+    };
 
-        try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)){
-
-            stmt.setString(1, category);
-
-            ResultSet rs = stmt.executeQuery();
-
-            while(rs.next()){
-                list.add(mapFood(rs));
-            }
-        } catch (Exception e){
-            e.printStackTrace();
-        }
-        return list;
+    public List<FoodModel> getAllFoods() {
+        return jdbc.query("SELECT * FROM foods", mapper);
+    }
+    public FoodModel getFoodById(int food_id) {
+        return jdbc.queryForObject("SELECT * FROM foods WHERE food_id = ?", mapper, food_id);
     }
 
-
-    // get all food items
-    public List<FoodModel> getAllFood(){
-        List<FoodModel> list = new ArrayList<>();
-        String sql = "SELECT * FROM FoodLog";
-
-        try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
-            while(rs.next()){
-                list.add(mapFood(rs));
-            }
-        }catch (Exception e){
-            e.printStackTrace();
-        }
-
-        return list;
-        
+public int save(FoodModel food) {
+        return jdbc.update(
+                "INSERT INTO foods (foodname, calories, protein_g, carbs_g, fats_g, sugar_g, fiber_g, potassium_mg, category) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                food.getFoodName(),
+                food.getCalories(),
+                food.getProtein(),
+                food.getCarbs(),
+                food.getFat(),
+                food.getSugar(),
+                food.getFiber(),
+                food.getPotassium(),
+                food.getCategory()
+        );
     }
 
-
-// find food by ID
-    public FoodModel findById(int id){
-        String sql = "SELECT * FROM FoodLog WHERE food_id = ?";
-        try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)){
-            stmt.setInt(1, id);
-            ResultSet rs = stmt.executeQuery();
-
-            if(rs.next()) return mapFood(rs);
-        } catch (Exception e){
-            e.printStackTrace();
-        }
-        return null;
+    public int deleteFoodById(int food_id) {
+        return jdbc.update("DELETE FROM foods WHERE food_id = ?", food_id);
     }
-
-    private FoodModel mapFood(ResultSet rs) throws SQLException{
-        FoodModel f = new FoodModel();
-        f.setFoodId(rs.getInt("food_id"));
-        f.setFoodName(rs.getString("foodname"));
-        f.setservingSize(rs.getDouble("serving_size"));
-        f.setservingUnit(rs.getString("serving_unit"));
-        f.setCalories(rs.getDouble("calories"));
-        f.setProtein(rs.getDouble("protein_g"));
-        f.setFat(rs.getDouble("fats_g"));
-        f.setSugar(rs.getDouble("sugar_g"));
-        f.setPotassium(rs.getDouble("potassium_mg"));
-        f.setFiber(rs.getDouble("fiber_g"));
-        f.setCategory(rs.getString("category"));
-        return f;
-    }
-
 }

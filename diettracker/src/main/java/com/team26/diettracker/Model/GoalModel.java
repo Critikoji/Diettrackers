@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class GoalModel {
-    private int goalId;
+    private int goal_id;
     private int userId;
     private String goalType;
     private String nutrientName;
@@ -15,8 +15,8 @@ public class GoalModel {
     
     public GoalModel(){}
 
-    public GoalModel(int goalId, int userId, String goalType, String nutrientName, double targetValue, LocalDate startDate, LocalDate endDate, LocalDateTime timeCreated){
-        this.goalId = goalId;
+    public GoalModel(int goal_id, int userId, String goalType, String nutrientName, double targetValue, LocalDate startDate, LocalDate endDate, LocalDateTime timeCreated){
+        this.goal_id = goal_id;
         this.userId = userId;
         this.goalType = goalType;
         this.nutrientName = nutrientName;
@@ -27,10 +27,10 @@ public class GoalModel {
     }
 
     public int getGoalId(){
-        return goalId;
+        return goal_id;
     }
-    public void setGoalId(int goalId){
-        this.goalId = goalId;
+    public void setGoalId(int goal_id){
+        this.goal_id = goal_id;
     }
 
     public int getUserId(){

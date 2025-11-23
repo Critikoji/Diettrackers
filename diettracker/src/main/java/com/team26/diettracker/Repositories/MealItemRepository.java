@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class MealItemRepository{
     public boolean addMealItem(MealItemRequest req){
-        String sql = "INSERT INTO MealLog (plan_id, food_id, quantity) VALUES (?,?,?)";
+        String sql = "INSERT INTO meal_items (plan_id, food_id, quantity) VALUES (?,?,?)";
 
         try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)){
             stmt.setInt(1, req.getPlanId());
@@ -19,16 +19,14 @@ public class MealItemRepository{
 
             return stmt.executeUpdate()>0;
         } catch (Exception e){
-            e.printStackTrace();
             return false;
         }
     }
-
     // get all meal items (in a specific plan)
     public List<MealItemModel> getItemsByPlan(int planId){
         List<MealItemModel> items = new ArrayList<>();
 
-        String sql = "SELECT * FROM MealLog WHERE plan_id = ?";
+        String sql = "SELECT * FROM meal_items WHERE plan_id = ?";
 
         try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)){
 
@@ -45,7 +43,6 @@ public class MealItemRepository{
                 items.add(item);
             }
         } catch(Exception e){
-            e.printStackTrace();
         }
         return items;
     }
@@ -53,7 +50,7 @@ public class MealItemRepository{
 
     // delete a meal item
     public boolean deleteMealItem(int itemId){
-        String sql = "DELETE FROM MealLog WHERE meal_item_id = ?";
+        String sql = "DELETE FROM meal_items WHERE meal_item_id = ?";
 
         try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)){
 
@@ -61,9 +58,7 @@ public class MealItemRepository{
             return stmt.executeUpdate()>0;
 
         } catch (Exception e){
-            e.printStackTrace();
             return false;
         }
-        
     }
 }

@@ -8,30 +8,32 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/food")
+@RequestMapping("/api/foods")
+@CrossOrigin("*")
 public class FoodController{
     private final FoodRepository foodRepository;
 
-    public FoodController(){
-        this.foodRepository = new FoodRepository();
+    public FoodController(FoodRepository foodRepository){
+        this.foodRepository = foodRepository;
     }
 
     // add a food item
-    @PostMapping("/add")
+    @PostMapping
     public ApiResponse<Void> addFood(@RequestBody FoodModel req){
         try{
-            boolean success = foodRepository.addFood(req);
+            int rows = foodRepository.save(req);
+            boolean success = rows > 0;
             return success ? new ApiResponse<>(true, "Food item added") : new ApiResponse<>(false, "failed to add food item");
         } catch (Exception e){
             return new ApiResponse<>(false, "server error: " + e.getMessage());
         }
     }
 
-    // get all food
+    // get all by category
     @GetMapping("/category/{category}")
     public ApiResponse<List<FoodModel>> getFoodByCategory(@PathVariable String category){
         try{
-            List<FoodModel> list = foodRepository.getFoodByCategory(category);
+            List<FoodModel> list = foodRepository.getAllFoods().stream().filter(food -> food.getCategory().equalsIgnoreCase(category)).toList();
             return new ApiResponse<>(true, "Foods fetched: ", list);
         } catch (Exception e){
             return new ApiResponse<>(false, "server error: "+ e.getMessage());
@@ -43,11 +45,31 @@ public class FoodController{
     @GetMapping("/all")
     public ApiResponse<List<FoodModel>> getAllFood(){
         try{
-            List<FoodModel> list = foodRepository.getAllFood();
+            List<FoodModel> list = foodRepository.getAllFoods();
             return new ApiResponse<>(true, "all foods fetched: ", list);
             
         } catch (Exception e){
             return new ApiResponse<>(false, "server error: " + e.getMessage());
         }
     }
+
+    @DeleteMapping("/{id}")
+    public ApiResponse<Void> deleteFood(@PathVariable int id) {
+        try {
+            FoodModel food = foodRepository.getFoodById(id);
+            if (food == null) {
+                return new ApiResponse<>(false, "Food item not found");
+            }
+            int rowsAffected = foodRepository.deleteFoodById(id);
+            if (rowsAffected > 0) {
+                return new ApiResponse<>(true, "Food item deleted successfully");
+            } else {
+                return new ApiResponse<>(false, "Failed to delete food item");
+            }
+        } catch (Exception e) {
+            return new ApiResponse<>(false, "server error: " + e.getMessage());
+        }
+    }
+
+
 }

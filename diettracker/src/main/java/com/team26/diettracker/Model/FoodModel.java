@@ -2,7 +2,7 @@ package com.team26.diettracker.Model;
 
 public class FoodModel {
 
-    private int foodId;
+    private int food_id;
 
     private String foodName;
     private double calories;
@@ -13,9 +13,7 @@ public class FoodModel {
     private double fiber;
     private double sodium;
     private double potassium;
-    private double servingSize;
     private String category;
-    private String servingUnit;
 
     //constructors for the JPA entity
     public FoodModel() {}
@@ -34,11 +32,11 @@ public class FoodModel {
 
     // even more setters and getters 
     public int getFoodId() {
-        return foodId;
+        return food_id;
     }
 
-    public void setFoodId(int foodId) {
-        this.foodId = foodId;
+    public void setFoodID(int food_id) {
+        this.food_id = food_id;
     }
 
     public String getFoodName() {
@@ -111,20 +109,6 @@ public class FoodModel {
 
     public void setSodium(double sodium) {
         this.sodium = sodium;
-    }
-
-    public double getservingSize(){
-        return servingSize;
-    }
-    public void setservingSize(double servingSize){
-        this.servingSize = servingSize;
-    }
-
-    public String getservingUnit(){
-        return servingUnit;
-    }
-    public void setservingUnit(String servingUnit){
-        this.servingUnit = servingUnit;
     }
 
     public String getCategory(){

@@ -7,6 +7,7 @@ public class MealPlanModel {
     private int userId;
     private String planName;
     private String description;
+    private Double total_calories;
     private LocalDateTime timeCreated;
 
     public MealPlanModel(){}
@@ -45,6 +46,13 @@ public class MealPlanModel {
     }
     public void setDescription(String description){
         this.description = description;
+    }
+
+    public Double getTotalCalories(){
+        return total_calories;
+    }
+    public void setTotalCalories(Double total_calories){
+        this.total_calories = total_calories;
     }
 
     public LocalDateTime getTimeCreated(){

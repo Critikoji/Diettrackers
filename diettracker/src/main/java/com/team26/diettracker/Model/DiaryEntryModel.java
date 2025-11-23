@@ -6,10 +6,10 @@ import java.time.LocalDateTime;
 public class DiaryEntryModel {
     private int entryid;
     private int userid; // linked to the user
-    private int foodid; // linked to the food item 
-    private String mealType; // e.g., breakfast, lunch, dinner, snack
+    private int food_id; // linked to the food item 
+    private String meal_type; // e.g., breakfast, lunch, dinner, snack
     private double quantity;
-    private LocalDate entryDate;
+    private LocalDate entry_Date;
     private double water_intake_ml; //water intake in milliliters because thay's the same unit as in the database
     private LocalDateTime time_created; // when the entry was created or last updated
 
@@ -29,17 +29,17 @@ public class DiaryEntryModel {
     }
 
     public int getFoodId() {
-        return foodid;
+        return food_id;
     }
-    public void setFoodId(int foodid) {
-        this.foodid = foodid;
+    public void setFoodId(int food_id) {
+        this.food_id = food_id;
     }
 
     public String getMealType() {
-        return mealType;
+        return meal_type;
     }
-    public void setMealType(String mealType) {
-        this.mealType = mealType;
+    public void setMealType(String meal_type) {
+        this.meal_type = meal_type;
     }
 
     public double getQuantity() {
@@ -50,10 +50,10 @@ public class DiaryEntryModel {
     }
 
     public LocalDate getEntryDate() {
-        return entryDate;
+        return entry_Date;
     }
-    public void setEntryDate(LocalDate entryDate) {
-        this.entryDate = entryDate;
+    public void setEntryDate(LocalDate entry_Date) {
+        this.entry_Date = entry_Date;
     }
 
     public double getWaterIntakeMl() {

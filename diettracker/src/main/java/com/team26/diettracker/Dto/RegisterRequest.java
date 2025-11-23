@@ -3,7 +3,8 @@
 package com.team26.diettracker.Dto;
 
 public class RegisterRequest{
-
+    private String first_name;
+    private String surname;
     private String username;
     private String password;
     private String gender;
@@ -13,6 +14,20 @@ public class RegisterRequest{
 
     public RegisterRequest(){}
 
+    public String getFirstName(){
+        return first_name;
+    }
+    public void setFirstName(String first_name){
+        this.first_name = first_name;
+    }
+
+    public String getSurname(){
+        return surname;
+    }
+    public void setSurname(String surname){
+        this.surname = surname;
+    }
+    
     public String getUsername(){
         return username;
     }
@@ -64,10 +79,10 @@ public class RegisterRequest{
     
 
 
+
     //I have added some new attributes for now. I removed email as I don't think we need it right now. will include in a bit - Kelvin
     //you can work and adding more or modifying these attributes as needed
 
 
     // added the setters and getters - Olivia
 }
-

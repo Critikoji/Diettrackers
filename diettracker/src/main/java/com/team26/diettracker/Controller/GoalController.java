@@ -9,7 +9,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/api/goal")
+@RequestMapping("/api/goals")
 public class GoalController {
     private final GoalRepository goalRepository;
     public GoalController(){
@@ -40,7 +40,7 @@ public class GoalController {
     }
 
     // delete goal
-    @DeleteMapping("/{goalId}")
+    @DeleteMapping("/{goal_id}")
     public ApiResponse<Void> deleteGoal(@PathVariable int goalId){
         try{
             boolean success = goalRepository.deleteGoal(goalId);

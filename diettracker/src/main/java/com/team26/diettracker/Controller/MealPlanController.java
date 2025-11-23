@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/mealplan")
+@RequestMapping("/api/meal_plans")
 public class MealPlanController {
     private final MealPlanRepository mealPlanRepository;
 
@@ -42,7 +42,7 @@ public class MealPlanController {
     }
 
     // delete a plan
-    @DeleteMapping("/{planId}")
+    @DeleteMapping("/{plan_id}")
     public ApiResponse<Void> deletePlan(@PathVariable int planId){
         try{
             boolean success = mealPlanRepository.deleteMealPlan(planId);

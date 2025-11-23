@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 public class UserModel {
 
     private int userid;
+    private String first_name;
+    private String surname;
     private String username;
     private String passwordHash; //this is 
     private String gender;
@@ -15,6 +17,22 @@ public class UserModel {
     private LocalDateTime timeCreated; // timestamp of when the account was created
 
     // Getters and setters )
+    public String getFirstName(){
+        return first_name;
+    }
+
+    public void setFirstName(String first_name){
+        this.first_name = first_name;
+    }
+
+    public String getSurname(){
+        return surname;
+    }
+
+    public void setSurname(String surname){
+        this.surname = surname;
+    }
+
     public int getUserid() {
         return userid;
     }

@@ -2,23 +2,27 @@
 
 package com.team26.diettracker.Controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.team26.diettracker.Dto.RegisterRequest;
 import com.team26.diettracker.Model.UserModel;
 import com.team26.diettracker.Repositories.UserRepository;
 import com.team26.diettracker.Utility.ApiResponse;
 
-import org.springframework.web.bind.annotation.*;
-
 @RestController
 @RequestMapping("/api/user")
 public class UserController{
+
     private final UserRepository userRepository;
 
-    public UserController(){
-        this.userRepository = new UserRepository();
+    @Autowired
+    public UserController(UserRepository userRepository){
+        this.userRepository = userRepository;
     }
-
-    
 
     // register user
 
@@ -32,8 +36,10 @@ public class UserController{
             }
 
             boolean success = userRepository.registerUser(req);
+            System.out.println("User register success status: " + success);
             return success ? new ApiResponse<>(true, "user registered successfully") : new ApiResponse<>(false, "registration failed");
         } catch (Exception e){
+            System.err.println("Exception during user registration: " + e.getMessage());
             e.printStackTrace();
             return new ApiResponse<>(false, "Server error: " + e.getMessage());
         }
