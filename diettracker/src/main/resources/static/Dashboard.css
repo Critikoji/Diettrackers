@@ -3,14 +3,11 @@
 
 .logo {
     position: relative;
-    top: 30px;
+    top: 10px;
     text-align: center;
     z-index: 1;
     color: #00b500ff;
     font-weight: bold;
-
-
-
 
 }
 /* Reset all default spacing */
@@ -29,7 +26,7 @@ html, body {
 /* Add a black background color to the top navigation */
 .topnav {
     position: relative;
-    top: 50px;
+    top: 10px;
     background-color: #00b500ff;
     overflow: hidden;
   }
@@ -51,8 +48,8 @@ html, body {
   
    /* Dashboard card */
    .card {
-    margin-top: 210px;
-    margin-left: 380px;
+    margin-top: 110px;
+    margin-left: 300px;
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
     max-width: 300px; 
     text-align: center;
@@ -75,7 +72,7 @@ html, body {
 
   table {
     margin-top: -440px;
-    margin-left: 760px;
+    margin-left: 700px;
     border-collapse: collapse;
     border-spacing: 0;
     width: 50%;

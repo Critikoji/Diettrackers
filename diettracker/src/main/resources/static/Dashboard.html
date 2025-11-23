@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Arogya Diet Management tool</title>
+        <link rel="stylesheet" href="Dashboard.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <body>
+      <div class="logo"><img src="fitoralogo.png" width="150"></div>
+      
+      <!--Navigation bar-->
+      <div class="topnav">
+        <a class="active" href="#Dashbaord">Dashboard</a>
+        <a href="#add">Add food/log meal </a>
+        <a href="#Goals">Goals</a>
+        <a href="#analystics">Reports and analytics</a>
+      </div>
+
+      <!--Profile card-->
+      <div class="card">
+        <img src="profile-icon-design-free-vector.jpg" alt="Profile Picture" style="width:100%"/>
+        <h1 id="userName">name</h1>
+        <p class="title">Current stats</p>
+        <p id="age">Age: </p>
+        <p id="gender">Gender: </p>
+        <p id="weight">Weight: </p>
+        <p id="height">Height in Kg: </p>
+      </div>
+
+      <script src="js/dashboardinfo.js"></script>
+
+
+      <table id="nutritionTable">
+        <thead>
+          <tr>
+            <th>Food</th>
+            <th>Calories</th>
+            <th>Protein (g)</th>
+            <th>Carbs (g)</th>
+            <th>Fat (g)</th>
+            <th>Sugar (g)</th>
+            <th>Potassium (mg)</th>
+            <th>Fiber (g)</th>
+          </tr>
+        </thead>
+        <tbody id="nutritionTableBody">
+          <!-- Entries appended here -->
+        </tbody>
+      </table>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          // Load existing nutrition entries from localStorage
+          const nutritionTableBody = document.getElementById('nutritionTableBody');
+          const foodEntries = JSON.parse(localStorage.getItem('foodEntries') || '[]');
+
+          // Added the nutrition entries based on userinput
+          foodEntries.forEach(entry => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+              <td>${entry.foodName}</td>
+              <td>${entry.calories.toFixed(1)}</td>
+              <td>${entry.protein.toFixed(1)}</td>
+              <td>${entry.carbs.toFixed(1)}</td>
+              <td>${entry.fat.toFixed(1)}</td>
+              <td>${entry.sugar.toFixed(1)}</td>
+              <td>${entry.potassium.toFixed(0)}</td>
+              <td>${entry.fiber.toFixed(1)}</td>
+            `;
+            nutritionTableBody.appendChild(row);
+          });
+        });
+      </script>
+
+   
+    </body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>

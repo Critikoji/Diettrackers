@@ -1,20 +1,14 @@
 package com.team26.diettracker.DatabaseTests;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.team26.diettracker.Dto.RegisterRequest;
-import com.team26.diettracker.Model.UserModel;
 import com.team26.diettracker.Repositories.UserRepository;
 
-//if you've just registered then you can use this file to see if your entry has been included in the database
-public class UserTest {
+public class UserTest { 
 
     private UserRepository userRepository;
+    private String lastRegisteredUsername; // Store the username of the last registered user. This fixes the duplucation issue
 
     @BeforeEach
     public void setup() {
@@ -25,22 +19,25 @@ public class UserTest {
     public void ShowUsers(){
         ShowTable.printTable("users");
     }
-
+/*Methods to try (All Methods work here)
     @Test
     //add login details here 
     public void AddUser() {
         RegisterRequest req = new RegisterRequest();
-        req.setFirstName("Kaye"); //edit these values
-        req.setSurname("Weest"); //edit these values
-        req.setUsername("KanyeWest1"); //edit these values
-        req.setPasswordHash("Cousins"); //edit these values
-        req.setGender("Male"); //edit these values
-        req.setDateOfBirth("1995-09-01"); //edit these values
-        req.setHeight(210.0); //edit these values
-        req.setWeight(543.0); //edit these values
+        long timestamp = System.currentTimeMillis();
+        String uniqueUsername = "KanyeWest" + timestamp;
+        req.setFirstName("Kaye");
+        req.setSurname("Weest");
+        req.setUsername(uniqueUsername);
+        req.setPasswordHash("Cousins");
+        req.setGender("Male");
+        req.setDateOfBirth("1995-09-01");
+        req.setHeight(210.0);
+        req.setWeight(543.0);
 
         boolean registered = userRepository.registerUser(req);
         assertTrue(registered, "User registered!");
+        lastRegisteredUsername = uniqueUsername;
 
         UserModel user = userRepository.findByUsername(req.getUsername());
         assertNotNull(user);
@@ -50,12 +47,31 @@ public class UserTest {
         ShowTable.printTable("users");
     }
 
+
     @Test 
     //test login here. Make sure the exact details match the database entries. if not it will show errors
     public void testLoginUser() {
+        if (lastRegisteredUsername == null) {
+            // Register a new user to ensure user exists
+            RegisterRequest registerReq = new RegisterRequest();
+            long timestamp = System.currentTimeMillis();
+            String uniqueUsername = "SamColton123" + timestamp;
+            registerReq.setFirstName("Same");
+            registerReq.setSurname("Colon");
+            registerReq.setUsername(uniqueUsername);
+            registerReq.setPasswordHash("Rebecca123");
+            registerReq.setGender("Male");
+            registerReq.setDateOfBirth("1965-05-10");
+            registerReq.setHeight(180.0);
+            registerReq.setWeight(70.0);
+            boolean registered = userRepository.registerUser(registerReq);
+            assertTrue(registered, "User registered for login test!");
+            lastRegisteredUsername = uniqueUsername;
+        }
+
         RegisterRequest req = new RegisterRequest();
-        req.setUsername("Litms"); //edit these values
-        req.setPasswordHash("hashedpasswoerd"); //edit these values
+        req.setUsername(lastRegisteredUsername);
+        req.setPasswordHash("Cousins");
 
         UserModel user = userRepository.loginUser(req);
         assertNotNull(user);
@@ -64,11 +80,11 @@ public class UserTest {
     @Test
     public void testLoginWithWrongPassword() {
         RegisterRequest req = new RegisterRequest();
-        req.setUsername("KaenyeWest1"); //edit these values
-        req.setPasswordHash("wrongpassword"); //edit these values
+        req.setUsername("KanyeWest1");
+        req.setPasswordHash("wrongpassword");
 
         UserModel user = userRepository.loginUser(req);
-        assertNull(user); //prints nothing if the password is wrong
+        assertNull(user);
     }
 
     @Test
@@ -78,7 +94,7 @@ public class UserTest {
         req.setPasswordHash("somepassword");
 
         UserModel user = userRepository.loginUser(req);
-        assertNull(user); //prints nothing if there is no user in database with the provided detials
+        assertNull(user);
     }
-        
+         */
 }

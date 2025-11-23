@@ -1,30 +1,42 @@
 package com.team26.diettracker.Controller;
 
+import java.util.List;
+
+//additional imports for mapping
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.team26.diettracker.Model.FoodModel;
 import com.team26.diettracker.Repositories.FoodRepository;
 import com.team26.diettracker.Utility.ApiResponse;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/foods")
 @CrossOrigin("*")
-public class FoodController{
+public class FoodController {
     private final FoodRepository foodRepository;
 
-    public FoodController(FoodRepository foodRepository){
+    public FoodController(FoodRepository foodRepository) {
         this.foodRepository = foodRepository;
     }
 
     // add a food item
-    @PostMapping
-    public ApiResponse<Void> addFood(@RequestBody FoodModel req){
-        try{
+    @PostMapping(value = "")
+    public ApiResponse<Void> addFood(@RequestBody FoodModel req) {
+        System.out.println("Received POST /api/foods: " + req);
+        try {
             int rows = foodRepository.save(req);
             boolean success = rows > 0;
+            System.out.println("Saved rows: " + rows);
             return success ? new ApiResponse<>(true, "Food item added") : new ApiResponse<>(false, "failed to add food item");
-        } catch (Exception e){
+        } catch (Exception e) {
+            e.printStackTrace();
             return new ApiResponse<>(false, "server error: " + e.getMessage());
         }
     }

@@ -9,8 +9,7 @@
 
     <body>
       <div class="main"> 
-        <h1>Arogya</h1>
-    </a>
+        <img id="logo" src="fitoralogo.png" width="150px"><img>
         <h3>Enter your details</h3>
 
         <form action="">
@@ -20,11 +19,21 @@
             <input type="text" id="name" name="name" 
                 placeholder="Enter your Full name" required>
 
-            <label for="age">
-                Age:
+            <label for="dateOfBirth">
+                Date of Birth:
             </label>
-            <input type="text" id="age" name="age" 
-                placeholder="Enter your Age" required>
+            <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+
+            <label for="gender">
+                Gender:
+            </label>
+            <select id="gender" name="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="Not Specified">Prefer not to say</option>
+            
+            </select>
 
             <label for="weight">
                 Weight in kg:
@@ -32,8 +41,8 @@
             <input type="text" id="weight" name="weight" 
                 placeholder="Enter your weight" required>
 
-            <label for="height">
-                Height in feet:
+            <label for="height"> 
+                Height in feet: <!-- e.g. 5'7 = 5.7:--> <!--if you're ambitious, add an info icon here with an hoverable alt that explains how they should enter their height-->
             </label>
             <input type="text" id="height" name="height" 
                 placeholder="Enter your height in feet" required>
@@ -56,15 +65,12 @@
                 </button>
             </div>
         </form>
-        
+        <script src="js/registerrequest.js"></script>    <!--Put the js files in a separate folder for cleanliness-->
         <p>Already have an account?
             <a href="Login.html" style="text-decoration: none;">
                 Login
             </a>
         </p>
-    </div>
-
+      </div>
     </body>
-
-
-
+</html>
