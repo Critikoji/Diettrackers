@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Add Meal - Arogya</title>
+    <link rel="stylesheet" href="Dashboard.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
+  <body>
+    <div class="logo">
+      <img src="fitoralogo.png" width="150">
+    </div>
+
+    <div class="topnav">
+      <a href="Dashboard.html">Dashboard</a>
+      <a class="active" href="AddMeal.html">Add food/log meal</a>
+      <a href="Goals.html">Goals</a>
+      <a href="Reports.html">Reports and analytics</a>
+    </div>
+
+    <div class="main">
+      <h3>Log a meal</h3>
+      <form id="diaryForm">
+        <label>Food ID:</label>
+        <input type="number" id="foodId" required>
+
+        <label>Meal Type:</label>
+        <select id="mealType">
+          <option value="BREAKFAST">Breakfast</option>
+          <option value="LUNCH">Lunch</option>
+          <option value="DINNER">Dinner</option>
+          <option value="SNACK">Snack</option>
+        </select>
+
+        <label>Quantity (portions):</label>
+        <input type="number" step="0.1" id="quantity" value="1" required>
+
+        <label>Date:</label>
+        <input type="date" id="entryDate" required>
+
+        <label>Water (ml):</label>
+        <input type="number" id="water" value="0">
+
+        <div class="wrap">
+          <button type="submit">Add entry</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="js/diary.js"></script>
+  </body>
+</html>
