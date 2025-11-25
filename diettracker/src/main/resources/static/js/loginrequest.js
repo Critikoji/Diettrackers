@@ -8,7 +8,7 @@ async function handleLogin(event) {
 
     const payload = {
         username: username,
-        password: password
+        passwordHash: password
     };
 
     try {

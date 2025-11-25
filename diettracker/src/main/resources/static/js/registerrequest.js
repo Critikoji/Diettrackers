@@ -21,7 +21,7 @@ async function handleRegister(event) {
         firstName: firstName,
         surname: surname,
         username: username,
-        password: password,
+        passwordHash: password,
         gender: gender,
         dateOfBirth: dateOfBirth,
         height: heightCm,
