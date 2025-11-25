@@ -1,3 +1,4 @@
+# FitoraBase Diet Management Tool
 <img src="https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26/-/raw/master/diettracker/src/main/resources/static/fitoralogo.png?ref_type=heads" alt="Website Logo" width="150">
 
 ## Prerequisites
