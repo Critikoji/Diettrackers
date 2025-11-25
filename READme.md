@@ -2,7 +2,7 @@
 <img src="https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26/-/raw/master/diettracker/src/main/resources/static/fitoralogo.png?ref_type=heads" alt="Website Logo" width="150">
 
 ## Prerequisites
-Install these first before the proceeding
+Install these first before proceeding
 
 #### Programming Languages
 **Java/JDK 21.0.9** - Maven version used in this project is 3.9.11. Please ensure that you have this version of Java in order for the application to work.  
