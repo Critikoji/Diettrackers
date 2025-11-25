@@ -1,4 +1,4 @@
-![Our Fitora Logo](https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26/-/raw/master/diettracker/src/main/resources/static/fitoralogo.png?ref_type=heads)
+<img src="https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26/-/raw/master/diettracker/src/main/resources/static/fitoralogo.png?ref_type=heads" alt="Website Logo" width="300">
 
 ## Prerequisites
 Install these first before the proceeding
@@ -45,13 +45,13 @@ Install these first before the proceeding
     mvn spring-boot:run
     ```
 
-    It should read
+    It should read at the end
 
     `
     2025-11-25T04:56:51.484Z  INFO 12300 --- [           main] c.t.diettracker.DietBackendApplication   : Started DietBackendApplication in 5.444 seconds (process running for 6.149)
     `
 
-5. Run the frontend (If you can't type, start a new powershell terminal):
+5. Run the frontend (start a new powershell terminal):
 
     ```powershell
     start "C:\Users\kelvi\Downloads\School Subjects\Year 2\Team Project Challenge\Gitlab Repository Access\25-26_CE201-col_team26\diettracker\src\main\resources\static\Homepage.html"
