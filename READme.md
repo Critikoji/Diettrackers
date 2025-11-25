@@ -1,9 +1,12 @@
 ![Our Fitora Logo](https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26/-/raw/master/diettracker/src/main/resources/static/fitoralogo.png?ref_type=heads)
 
-## Getting Started
+## Prerequisites
+Install these first before the proceeding
 
-### IDE Prerequisites
+#### Programming Languages
+**Java/JDK 21.0.9** - Maven version used in this project is 3.9.11. Please ensure that you have this version of Java in order for the application to work.  
 
+#### IDE's
 **VsCode Extensions (Highly Recommended IDE)** 
 - [Spring Boot Extension Pack](https://code.visualstudio.com/docs/java/java-spring-boot)
 - [Maven For Java](https://code.visualstudio.com/docs/java/java-build#_maven)
@@ -15,9 +18,6 @@
 **JetBrains Marketplace (IntellIJ)**
 * [Spring Boot (Latest Version)](https://plugins.jetbrains.com/plugin/20211-spring-boot)
 * Maven is already in-built
-
-### Important
-The current verison of Maven used in this project is 3.9.11. Please ensure that you have Java/JDK version 21.0.9 in order for it to work.  
 
 ### How to Start (Terminal)
 
@@ -44,6 +44,12 @@ The current verison of Maven used in this project is 3.9.11. Please ensure that 
     ```powershell
     mvn spring-boot:run
     ```
+
+    It should read
+
+    `
+    2025-11-25T04:56:51.484Z  INFO 12300 --- [           main] c.t.diettracker.DietBackendApplication   : Started DietBackendApplication in 5.444 seconds (process running for 6.149)
+    `
 
 5. Run the frontend (If you can't type, start a new powershell terminal):
 
