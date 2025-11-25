@@ -55,6 +55,6 @@ Install these first before proceeding
 5. Run the frontend (start a new powershell terminal):
 
     ```powershell
-    start "C:\Users\kelvi\Downloads\School Subjects\Year 2\Team Project Challenge\Gitlab Repository Access\25-26_CE201-col_team26\diettracker\src\main\resources\static\Homepage.html"
+    src\main\resources\static\Homepage.html
     ```
 
