@@ -1,0 +1,48 @@
+![Our Fitora Logo](https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26/-/raw/master/diettracker/src/main/resources/static/fitoralogo.png?ref_type=heads)
+
+## Getting Started
+
+### IDE Prerequisites
+
+**VsCode Extensions (Highly Recommended IDE)** 
+- [Spring Boot Extension Pack](https://code.visualstudio.com/docs/java/java-spring-boot)
+- [Maven For Java](https://code.visualstudio.com/docs/java/java-build#_maven)
+
+**Eclipse MarketPlace**
+* [Spring Boot/tools](https://www.eclipse.org/community/eclipse_newsletter/2018/february/springboot.php)
+* Maven is already in built 
+
+**JetBrains Marketplace (IntellIJ)**
+* [Spring Boot (Latest Version)](https://plugins.jetbrains.com/plugin/20211-spring-boot)
+* Maven is already in-built
+
+### Important
+The current verison of Maven used in this project is 3.9.11. Please ensure that you have Java/JDK version 21.0.9 in order for it to work.  
+
+### How to Start (Terminal)
+
+1. Open your IDE
+
+2. Clone the repository:
+
+    ```powershell
+    git clone https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26.git
+    ```
+
+2. Navigate to the `diettracker` directory:
+
+    ```powershell
+    cd diettracker
+    ```
+
+4. Run the backend:
+
+    ```powershell
+    mvn spring-boot:run
+    ```
+
+5. Run the frontend (If you can't type start a new terminal):
+
+    ```powershell
+    start src\main\resources\static\Homepage.html
+    ```
