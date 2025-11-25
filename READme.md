@@ -5,7 +5,7 @@
 Install these first before proceeding
 
 #### Programming Languages
-**Java/JDK 21.0.9** - Maven version used in this project is 3.9.11. Please ensure that you have this version of Java in order for the application to work.  
+**Java/JDK 21.0.9** - Maven version used in this project is 3.9.11. Please ensure that your IDE has this version of Java in order for the application to work.  
 
 #### IDE's
 **VsCode Extensions (Highly Recommended IDE)** 
