@@ -44,5 +44,5 @@ The current verison of Maven used in this project is 3.9.11. Please ensure that 
 5. Run the frontend (If you can't type start a new terminal):
 
     ```powershell
-    start src\main\resources\static\Homepage.html
+    start "C:\Users\kelvi\Downloads\School Subjects\Year 2\Team Project Challenge\Gitlab Repository Access\25-26_CE201-col_team26\diettracker\src\main\resources\static\Homepage.html"
     ```
