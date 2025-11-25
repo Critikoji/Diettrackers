@@ -52,7 +52,7 @@ Install these first before proceeding
     2025-11-25T04:56:51.484Z  INFO 12300 --- [           main] c.t.diettracker.DietBackendApplication   : Started DietBackendApplication in 5.444 seconds (process running for 6.149)
     `
 
-5. Once you see the message, Start a new powershell terminal and repeat steps 1-3 and then run the frontend:  
+5. Once you see the message, Start a new powershell terminal and repeat step 3 again and then run the frontend:  
 
     ```powershell
     src\main\resources\static\Homepage.html
