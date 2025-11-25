@@ -30,7 +30,7 @@ Install these first before proceeding
     git clone https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26.git
     ```
 
-2. Navigate to the `diettracker` directory (copy in order):
+3. Navigate to the `diettracker` directory (copy in order):
 
     ```powershell
     cd 25-26_CE201-col_team26
@@ -46,13 +46,13 @@ Install these first before proceeding
     mvn spring-boot:run
     ```
 
-    It should read at the end
+    It should read at the end something like this.
 
     `
     2025-11-25T04:56:51.484Z  INFO 12300 --- [           main] c.t.diettracker.DietBackendApplication   : Started DietBackendApplication in 5.444 seconds (process running for 6.149)
     `
 
-5. Run the frontend (start a new powershell terminal):
+5. Once you see the message, Start a new powershell terminal and repeat steps 1-3 and then run the frontend:  
 
     ```powershell
     src\main\resources\static\Homepage.html
