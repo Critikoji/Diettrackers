@@ -1,4 +1,4 @@
-<img src="https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26/-/raw/master/diettracker/src/main/resources/static/fitoralogo.png?ref_type=heads" alt="Website Logo" width="300">
+<img src="https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26/-/raw/master/diettracker/src/main/resources/static/fitoralogo.png?ref_type=heads" alt="Website Logo" width="150">
 
 ## Prerequisites
 Install these first before the proceeding
@@ -21,9 +21,9 @@ Install these first before the proceeding
 
 ### How to Start (Terminal)
 
-1. Open your IDE
+1. Open your IDE and create a project/folder
 
-2. Clone the repository:
+2. Open your terminal and clone the repository:
 
     ```powershell
     git clone https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26.git
