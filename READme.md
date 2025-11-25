@@ -29,7 +29,11 @@ The current verison of Maven used in this project is 3.9.11. Please ensure that 
     git clone https://cseegit.essex.ac.uk/25-26-ce201-col/25-26_CE201-col_team26.git
     ```
 
-2. Navigate to the `diettracker` directory:
+2. Navigate to the `diettracker` directory (copy in order):
+
+    ```powershell
+    cd 25-26_CE201-col_team26
+    ```
 
     ```powershell
     cd diettracker
