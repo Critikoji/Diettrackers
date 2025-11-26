@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Arogya Diet Management tool</title>
+        <link rel="stylesheet" href="Report.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <body>
+      <div class="logo"><img src="fitoralogo.png" width="150"></div>
+      
+      <!--Navigation bar-->
+      <div class="topnav">
+        <a class="active" href="Dashboard.html">Dashboard</a>
+        <a href="fitorabase.html">Add food/log meal </a>
+        <a href="#Goals">Goals</a>
+        <a href="#analystics">Reports and analytics</a>
+
+        
+      </div>
+
+      <!--Chart-->
+      <h1>Weight Overview</h1>
+      <div class="chart-container">
+        <canvas id="myChart"></canvas>
+      </div>
+    
+      <!-- Chart.js Library -->
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+      <!-- Chart Script -->
+      <script>
+        const ctx = document.getElementById('myChart');
+    
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June','July','Aug','Sept','Nov','Dec'],
+            datasets: [{
+              label: 'Weight(Kg) in months',
+              data: [120, 100, 90, 87, 86,84,84,76,75,74.5,80],
+              backgroundColor:'#218838',
+              borderColor:'#218838',
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: false,  // keeps CSS size control
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      </script>
+      
+      
+      
+   
+    </body>
+
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>
