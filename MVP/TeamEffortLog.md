@@ -45,3 +45,10 @@ Line seperator will be deleted once everyone inputs their detail here
 
 ### Sprint 1 (University Week 2-4):
 * *Completed the moodle exercise command-line quiz. It was set and completed on Sprint 1. It took 20 minutes. Additionally learned to integrate GitLab to both the command line and VSCode IDE (https://csee-tuleap.essex.ac.uk/plugins/tracker/?aid=5706)* 
+
+### Sprint 2 (University Week 5+6)
+* *Created user stories that helped us plan out our project. Started backend work, speficically integrating Spring Boot and organising folder structures for APIs, including readme.md files for each folder. (https://csee-tuleap.essex.ac.uk/plugins/tracker/?tracker=3421&aid=9784)*
+
+### Sprint 3 (University Week 7-9)
+* *Started and finished my main work load which was using spring-boot to integrate APIs, these handle requests from the frontend to the database. This includes 6 files from folders: Controller, Dto, Model, Repositories, and 1 file from Utility. Please refer to the readme.md files in each folder for the folders/files purposes to get a better understanding. (https://csee-tuleap.essex.ac.uk/plugins/tracker/?aid=7913)*
+
