@@ -1,155 +1,105 @@
-// Dashboardnutrition.js
+// js/Dashboardnutrition.js
 
-const API_BASE = "http://localhost:8081/api";
+const API_BASE = "http://localhost:8081";
 
-function getLoggedInUserId() {
-  const raw = localStorage.getItem("user");
-  if (!raw) return null;
+document.addEventListener("DOMContentLoaded", () => {
+  const storedUser = JSON.parse(localStorage.getItem("user") || "null");
 
-  try {
-    const user = JSON.parse(raw);
-    // Be tolerant of different property names from backend
-    return user.userId ?? user.userid ?? user.id ?? null;
-  } catch (e) {
-    console.error("Failed to parse user from localStorage:", e);
-    return null;
-  }
-}
-
-async function fetchJson(url) {
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} for ${url}`);
-  }
-  return res.json();
-}
-
-function buildFoodMap(foodList) {
-  const map = new Map();
-  foodList.forEach(food => {
-    const foodId = food.foodId ?? food.foodid ?? food.id;
-    if (foodId == null) return;
-    map.set(foodId, food);
-  });
-  return map;
-}
-
-function getNumber(value, fallback = 0) {
-  const n = Number(value);
-  return Number.isFinite(n) ? n : fallback;
-}
-
-function resolveFoodName(food) {
-  return (
-    food.name ??
-    food.foodName ??
-    food.description ??
-    `Food #${food.foodId ?? food.foodid ?? "?"}`
-  );
-}
-
-function resolveNutrient(food, keyCandidates, fallback = 0) {
-  for (const key of keyCandidates) {
-    if (food[key] != null) return getNumber(food[key], fallback);
-  }
-  return fallback;
-}
-
-function createNutritionRow(entry, food, tableBody) {
-  const quantity = getNumber(entry.quantity ?? entry.qty ?? 1, 1);
-
-  const foodName = resolveFoodName(food);
-
-  // Try multiple possible field names for each nutrient
-  const caloriesPerUnit = resolveNutrient(food, ["calories", "kcal", "cal"]);
-  const proteinPerUnit = resolveNutrient(food, ["protein", "proteinG", "protein_g"]);
-  const carbsPerUnit   = resolveNutrient(food, ["carbs", "carbohydrates", "carbsG", "carbs_g"]);
-  const fatPerUnit     = resolveNutrient(food, ["fat", "fatG", "fat_g"]);
-  const sugarPerUnit   = resolveNutrient(food, ["sugar", "sugars", "sugarG", "sugar_g"]);
-  const potassiumPerUnit = resolveNutrient(food, ["potassium", "potassiumMg", "potassium_mg"]);
-  const fiberPerUnit   = resolveNutrient(food, ["fiber", "fibre", "fiberG", "fiber_g"]);
-
-  const row = document.createElement("tr");
-  row.innerHTML = `
-    <td>${foodName}</td>
-    <td>${(caloriesPerUnit * quantity).toFixed(1)}</td>
-    <td>${(proteinPerUnit * quantity).toFixed(1)}</td>
-    <td>${(carbsPerUnit * quantity).toFixed(1)}</td>
-    <td>${(fatPerUnit * quantity).toFixed(1)}</td>
-    <td>${(sugarPerUnit * quantity).toFixed(1)}</td>
-    <td>${(potassiumPerUnit * quantity).toFixed(0)}</td>
-    <td>${(fiberPerUnit * quantity).toFixed(1)}</td>
-  `;
-  tableBody.appendChild(row);
-}
-
-async function loadDashboardNutrition() {
-  const tableBody = document.getElementById("nutritionTableBody");
-  if (!tableBody) {
-    console.warn("nutritionTableBody not found in DOM.");
+  if (!storedUser || !storedUser.userId) {
+    console.error("No logged-in user found in localStorage.");
+    const tbody = document.getElementById("nutritionTableBody");
+    if (tbody) {
+      tbody.innerHTML =
+        '<tr><td colspan="8">Please log in again – no user data found.</td></tr>';
+    }
     return;
   }
 
-  // Clear any existing rows
-  tableBody.innerHTML = "";
+  const userId = storedUser.userId;
+  loadDashboardNutrition(userId);
+});
 
-  const userId = getLoggedInUserId();
-  if (!userId) {
-    const row = document.createElement("tr");
-    row.innerHTML = `<td colspan="8">You must be logged in to see your nutrition data.</td>`;
-    tableBody.appendChild(row);
-    return;
-  }
+async function loadDashboardNutrition(userId) {
+  const tbody = document.getElementById("nutritionTableBody");
+  if (!tbody) return;
+
+  tbody.innerHTML = "<tr><td colspan='8'>Loading...</td></tr>";
 
   try {
-    // Fetch diary entries and all food items in parallel
-    const [diaryRes, foodRes] = await Promise.all([
-      fetchJson(`${API_BASE}/diary/user/${userId}`),
-      fetchJson(`${API_BASE}/food/all`)
-    ]);
-
-    if (!diaryRes.success) {
-      throw new Error(diaryRes.message || "Failed to load diary entries");
+    // 1) Load all foods once
+    const foodsRes = await fetch(`${API_BASE}/api/food/all`);
+    const foodsJson = await foodsRes.json();
+    if (!foodsJson.success) {
+      throw new Error(foodsJson.message || "Failed to fetch foods.");
     }
-    if (!foodRes.success) {
-      throw new Error(foodRes.message || "Failed to load food items");
+    const foods = foodsJson.data || [];
+
+    // Map foodId -> food object
+    const foodMap = new Map();
+    foods.forEach((f) => {
+      const id = f.foodId ?? f.foodid;
+      if (id != null) {
+        foodMap.set(id, f);
+      }
+    });
+
+    // 2) Load all diary entries for this user
+    const diaryRes = await fetch(`${API_BASE}/api/diary/user/${userId}`);
+    const diaryJson = await diaryRes.json();
+    if (!diaryJson.success) {
+      throw new Error(diaryJson.message || "Failed to fetch diary entries.");
     }
+    const entries = diaryJson.data || [];
 
-    const diaryEntries = diaryRes.data || [];
-    const foods = foodRes.data || [];
+    // 3) Clear table & populate
+    tbody.innerHTML = "";
 
-    const foodMap = buildFoodMap(foods);
-
-    if (diaryEntries.length === 0) {
-      const row = document.createElement("tr");
-      row.innerHTML = `<td colspan="8">No diary entries yet. Log a meal to see nutrition here.</td>`;
-      tableBody.appendChild(row);
+    if (!entries.length) {
+      tbody.innerHTML =
+        "<tr><td colspan='8'>No diary entries found. Add some meals!</td></tr>";
       return;
     }
 
-    diaryEntries.forEach(entry => {
+    entries.forEach((entry) => {
       const foodId = entry.foodId ?? entry.foodid;
       const food = foodMap.get(foodId);
-
       if (!food) {
-        // If we can't find the food record, still show a basic row.
-        const row = document.createElement("tr");
-        row.innerHTML = `
-          <td>Food ID ${foodId ?? "unknown"}</td>
-          <td colspan="7">No detailed nutrition found for this food.</td>
-        `;
-        tableBody.appendChild(row);
+        // Skip if no food metadata
         return;
       }
 
-      createNutritionRow(entry, food, tableBody);
+      const quantity = Number(entry.quantity || 1);
+
+      // Handle both camelCase and snake_case property names from FoodModel
+      const name = food.foodName ?? food.foodname ?? "Unknown";
+
+      const caloriesPerUnit = Number(food.calories ?? 0);
+      const proteinPerUnit = Number(food.proteinG ?? food.protein_g ?? 0);
+      const carbsPerUnit = Number(food.carbsG ?? food.carbs_g ?? 0);
+      const fatsPerUnit = Number(food.fatsG ?? food.fats_g ?? 0);
+      const sugarPerUnit = Number(food.sugarG ?? food.sugar_g ?? 0);
+      const potassiumPerUnit = Number(
+        food.potassiumMg ?? food.potassium_mg ?? 0
+      );
+      const fiberPerUnit = Number(food.fiberG ?? food.fiber_g ?? 0);
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${name} (x${quantity})</td>
+        <td>${(caloriesPerUnit * quantity).toFixed(1)}</td>
+        <td>${(proteinPerUnit * quantity).toFixed(1)}</td>
+        <td>${(carbsPerUnit * quantity).toFixed(1)}</td>
+        <td>${(fatsPerUnit * quantity).toFixed(1)}</td>
+        <td>${(sugarPerUnit * quantity).toFixed(1)}</td>
+        <td>${(potassiumPerUnit * quantity).toFixed(0)}</td>
+        <td>${(fiberPerUnit * quantity).toFixed(1)}</td>
+      `;
+      tbody.appendChild(row);
     });
   } catch (err) {
     console.error("Error loading dashboard nutrition:", err);
-    const row = document.createElement("tr");
-    row.innerHTML = `<td colspan="8">Error loading data: ${err.message}</td>`;
-    tableBody.appendChild(row);
+    tbody.innerHTML = `<tr><td colspan="8">Error: ${
+      err.message || "Could not load data."
+    }</td></tr>`;
   }
 }
-
-document.addEventListener("DOMContentLoaded", loadDashboardNutrition);
