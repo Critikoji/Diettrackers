@@ -12,6 +12,9 @@ Scrum meetings are a iterative process which
 
 *Highlight any communication issues that might be affecting the project.*
 
+Communication within the team was mostly based on social media, where we would ask questions about the progress of each team member’s work, share ideas, and update each other on the things we have done and how they apply to the project. Our dedicated lab timeslots were also used to effectively talk about where we were at, and what needs to be delivered by next week so we were all clear. As projects go, some members were difficult to get responses from depending on everybody’s personal schedules and responsibilities outside of this project which made us all face difficulties when it came to having a clear image of where we were at during certain parts of the project. 
+
+
 *If standup meetings were used, then include a Tuleap link, and discuss their effectiveness.*
 
 ## Sprint Burndown Charts
