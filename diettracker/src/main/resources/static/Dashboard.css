@@ -46,6 +46,16 @@ html, body {
   .topnav a:hover {
     color: black;
   }
+
+  .topnav a#logout {
+    float: right;
+  }
+  
+  /* Add a color to the active/current link */
+  .topnav a.active {
+    background-color: #04AA6D;
+    color: white;
+  }
   
    /* Dashboard card */
    .card {
@@ -64,8 +74,7 @@ html, body {
 .card img[alt="Profile Picture"] {
     border-radius: 50%;
     border: 3px solid rgb(120, 120, 120);
-    width: 160px;
-    height: 160px;
+    width: 500px;
     object-fit: cover;
     transition: transform 0.3s ease;
     size: 100px;
@@ -86,24 +95,20 @@ html, body {
   
   /* User table */
 /* Nutrition table */
-#nutritionTable {
+.nutritionTable {
   width: 50%;
   border-collapse: collapse;
-  margin: 50px auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-30%, -300%);
   font-size: 0.9rem;
   box-shadow: #bbbbbb 0px 5px 15px;
 
 }
 
-h1#food-overview {
-  font-size: 1.5rem;
-  color: #333;
-  margin-bottom: 2px;
-  text-align: center;
-  letter-spacing: 0.05em;
-}
 
-#nutritionTable th {
+.nutritionTable th {
   background: #ffffff;
   color: rgb(14, 12, 12);
   padding: 18px 10px;
@@ -114,7 +119,7 @@ h1#food-overview {
   border: none;
 }
 
-#nutritionTable td {
+.nutritionTable td {
   padding: 16px;
   text-align: left;
   border-bottom: 1px solid #e0e0e0;
@@ -122,23 +127,23 @@ h1#food-overview {
   font-weight: 400;
 }
 
-#nutritionTable tr:last-child td {
+.nutritionTable tr:last-child td {
   border-bottom: none;
 }
 
-#nutritionTable tr:nth-child(even) {
+.nutritionTable tr:nth-child(even) {
   background: #f8f9fa;
 }
 
-#nutritionTable tr:hover {
+.nutritionTable tr:hover {
   background: #e8f5e8;
 }
 
-#nutritionTable tr:hover td {
+.nutritionTable tr:hover td {
   color: #333;
 }
 
-#nutritionTable td:first-child {
+.nutritionTable td:first-child {
   font-weight: 600;
   color: #333;
   border-right: 1px solid #f0f0f0;
@@ -163,7 +168,7 @@ h1#food-overview {
     max-width: 100%;
   }
   
-  #nutritionTable {
+  .nutritionTable {
     min-width: 700px;
   }
   
