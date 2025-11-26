@@ -22,7 +22,12 @@ async function handleLogin(event) {
 
         if (result.success) {
             alert("Login successful!");
-            localStorage.setItem('user', JSON.stringify(result.data));
+
+            const user = result.data;
+
+            user.userId = user.userid || user.userId;
+
+            localStorage.setItem('user', JSON.stringify(user));
             window.location.href = "Dashboard.html";
         } else {
             alert("Login failed: " + result.message);

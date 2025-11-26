@@ -1,15 +1,23 @@
 package com.team26.diettracker.Controller;
 
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.team26.diettracker.Dto.GoalRequest;
 import com.team26.diettracker.Model.GoalModel;
 import com.team26.diettracker.Repositories.GoalRepository;
 import com.team26.diettracker.Utility.ApiResponse;
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
 
 
 @RestController
-@RequestMapping("/api/goals")
+@RequestMapping("/api/goal")
 public class GoalController {
     private final GoalRepository goalRepository;
     public GoalController(){
@@ -40,7 +48,7 @@ public class GoalController {
     }
 
     // delete goal
-    @DeleteMapping("/{goal_id}")
+    @DeleteMapping("/{goalId}")
     public ApiResponse<Void> deleteGoal(@PathVariable int goalId){
         try{
             boolean success = goalRepository.deleteGoal(goalId);

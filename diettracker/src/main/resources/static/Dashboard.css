@@ -99,7 +99,7 @@ html, body {
   width: 50%;
   border-collapse: collapse;
   position: absolute;
-  top: 50%;
+  top: 60%;
   left: 50%;
   transform: translate(-30%, -300%);
   font-size: 0.9rem;

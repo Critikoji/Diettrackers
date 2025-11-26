@@ -98,8 +98,7 @@ async function loadDashboardNutrition(userId) {
     });
   } catch (err) {
     console.error("Error loading dashboard nutrition:", err);
-    tbody.innerHTML = `<tr><td colspan="8">Error: ${
-      err.message || "Could not load data."
-    }</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8">Error: ${err.message || "Could not load data."
+      }</td></tr>`;
   }
 }

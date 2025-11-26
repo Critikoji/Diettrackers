@@ -68,12 +68,12 @@ public class GoalRepository{
 
         public List<GoalModel> getGoalsByUser(int userId){
                 List<GoalModel> goals = new ArrayList<>();
-                String sql = "SELECT * FROM goals WHERE userId =  ?";
+                String sql = "SELECT * FROM goals WHERE userid =  ?";
 
                 try(Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)){
                         stmt.setInt(1, userId);
                         ResultSet rs = stmt.executeQuery();
-                        
+
                         while(rs.next()){
                                 goals.add(mapGoal(rs));
                         }

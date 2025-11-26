@@ -1,31 +1,32 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>Goals - FitoraBase</title>
-    <link rel="stylesheet" href="Dashboard.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="MealPlan.css">
-  </head>
-  <body>
-    <div class="logo">
-      <img src="fitoralogo.png" width="150">
-    </div>
+<head>
+  <title>Goals - FitoraBase</title>
+  <link rel="stylesheet" href="Dashboard.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="MealPlan.css">
+</head>
+<body>
+  <div class="logo">
+    <img src="fitoralogo.png" width="150">
+  </div>
 
-      <div class="topnav">
-        <a href="Dashboard.html">Dashboard</a>
-        <a href="AddMeal.html">Add food/log meal </a>
-        <a href="MealPlan.html">Goals</a>
-        <a href="Reports.html">Reports and analytics</a>
-        <a href="Login.html" id="logout">Logout</a>
-      </div>
+  <div class="topnav">
+    <a href="Dashboard.html">Dashboard</a>
+    <a href="AddMeal.html">Add food/log meal</a>
+    <a href="MealPlan.html">Goals</a>
+    <a href="Reports.html">Reports and analytics</a>
+    <a href="Login.html" id="logout">Logout</a>
+  </div>
 
-    <div class="goal-container">
+  <div class="goal-container">
+
+    <!-- Goal Form -->
     <div class="main">
       <h3 style="text-align: center; color: #28a745">Nutrition Goals</h3>
-
       <form id="goalForm">
         <label>Nutrient:</label>
-        <select id="nutrient">
+        <select id="goalNutrient">
           <option value="CALORIES">Calories</option>
           <option value="PROTEIN">Protein</option>
           <option value="CARBS">Carbs</option>
@@ -33,13 +34,13 @@
         </select>
 
         <label>Target value:</label>
-        <input type="number" step="0.1" id="target" required>
+        <input type="number" step="0.1" id="goalTarget" required>
 
         <label>Start date:</label>
-        <input type="date" id="startDate" required>
+        <input type="date" id="goalStart" required>
 
         <label>End date:</label>
-        <input type="date" id="endDate" required>
+        <input type="date" id="goalEnd" required>
 
         <div class="wrap">
           <button type="submit">Create goal</button>
@@ -47,27 +48,27 @@
       </form>
     </div>
 
+    <!-- Goals Table -->
     <div class="goal">
       <h3 style="text-align: center; color: #28a745">Your goals</h3>
-      <div id="goalsList">
-      </div>
       <table>
         <thead>
           <tr>
+            <th>ID</th>
+            <th>Type</th>
             <th>Nutrient</th>
-            <th>Target Value</th>
-            <th>Start Date</th>
-            <th>End Date</th>
-          </tr class="goal-result">
-          <td id="nutrient"></td>
-          <td id="target"></td>
-          <td id="startdate"></td>
-          <td id="enddate"></td>
-        </tr>
-         <button id="clearGoals">Delete</button>
+            <th>Target</th>
+            <th>Dates</th>
+            <th>Action</th>
+          </tr>
         </thead>
+        <tbody id="goalsTableBody">
+          <tr><td colspan="6">Loading goals...</td></tr>
+        </tbody>
       </table>
     </div>
-    <script src="js/goals.js"></script>
-  </body>
+  </div>
+
+  <script src="js/goals.js"></script>
+</body>
 </html>
