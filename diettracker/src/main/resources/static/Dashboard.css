@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap');
-
+/*@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap');*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
 
 .logo {
     position: relative;
@@ -10,17 +10,18 @@
     font-weight: bold;
 
 }
+
 /* Reset all default spacing */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
 
 html, body {
   height: 00%;
   width: 100%;
-  font-family: "Comfortaa", sans-serif;
 }
 
 /* Add a black background color to the top navigation */
@@ -48,13 +49,28 @@ html, body {
   
    /* Dashboard card */
    .card {
-    margin-top: 110px;
-    margin-left: 300px;
+    margin-top: 50px;
+    margin-left: 30px;
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
     max-width: 300px; 
+    max-height: 300vh;
     text-align: center;
+    background-color: #ffffff;
+    border-radius: 30px;
+
   }
-  
+
+/* Custom styling for profile image */
+.card img[alt="Profile Picture"] {
+    border-radius: 50%;
+    border: 3px solid rgb(120, 120, 120);
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    size: 100px;
+  }
+
   .title {
     color: grey;
     font-size: 18px;
@@ -67,27 +83,117 @@ html, body {
     color: black;
   }
 
+  
   /* User table */
+/* Nutrition table */
+#nutritionTable {
+  width: 50%;
+  border-collapse: collapse;
+  margin: 50px auto;
+  font-size: 0.9rem;
+  box-shadow: #bbbbbb 0px 5px 15px;
 
+}
 
-  table {
-    margin-top: -440px;
-    margin-left: 700px;
-    border-collapse: collapse;
-    border-spacing: 0;
-    width: 50%;
-    top: -200px;
-    left: 800px;
-    border: 1px solid #ddd;
+h1#food-overview {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 2px;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+#nutritionTable th {
+  background: #ffffff;
+  color: rgb(14, 12, 12);
+  padding: 18px 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+#nutritionTable td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  color: #555;
+  font-weight: 400;
+}
+
+#nutritionTable tr:last-child td {
+  border-bottom: none;
+}
+
+#nutritionTable tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+#nutritionTable tr:hover {
+  background: #e8f5e8;
+}
+
+#nutritionTable tr:hover td {
+  color: #333;
+}
+
+#nutritionTable td:first-child {
+  font-weight: 600;
+  color: #333;
+  border-right: 1px solid #f0f0f0;
+}
+
+@media (max-width: 1200px) {
+  .main-container {
+    padding: 30px;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-container {
+    padding: 20px;
+    gap: 20px;
+    flex-direction: column;
+    align-items: center;
   }
   
-  th, td {
-    position: relative;
-    text-align: left;
-    padding: 16px;
+  .card {
+    max-width: 100%;
   }
   
-  tr:nth-child(even) {
-    background-color: #f2f2f2;
+  #nutritionTable {
+    min-width: 700px;
   }
   
+  .topnav {
+    flex-direction: column;
+  }
+  
+  .topnav a {
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  .nutrition-table {
+    overflow-x: auto;
+    width: 100%;
+  }
+  
+  #nutritionTable th,
+  #nutritionTable td {
+    padding: 14px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-container {
+    padding: 15px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+}

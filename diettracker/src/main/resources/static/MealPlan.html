@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Goals - Fitora Diet Management Tool</title>
+    <title>Goals - FitoraBase</title>
     <link rel="stylesheet" href="Dashboard.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="MealPlan.css">
   </head>
   <body>
     <div class="logo">
@@ -17,8 +18,9 @@
       <a href="Reports.html">Reports and analytics</a>
     </div>
 
+    <div class="goal-container">
     <div class="main">
-      <h3>Nutrition Goals</h3>
+      <h3 style="text-align: center; color: #28a745">Nutrition Goals</h3>
 
       <form id="goalForm">
         <label>Nutrient:</label>
@@ -42,11 +44,28 @@
           <button type="submit">Create goal</button>
         </div>
       </form>
-
-      <h3>Your goals</h3>
-      <div id="goalsList"></div>
     </div>
 
-    <script src="js/goals.js"></script>
+    <div class="goal">
+      <h3 style="text-align: center; color: #28a745">Your goals</h3>
+      <div id="goalsList">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Nutrient</th>
+            <th>Target Value</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+          </tr class="goal-result">
+          <td id="nutrient"></td>
+          <td id="target"></td>
+          <td id="startdate"></td>
+          <td id="enddate"></td>
+        </tr>
+         <button id="clearGoals">Delete</button>
+        </thead>
+      </table>
+    </div>
   </body>
 </html>

@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Fitora Diet Management Tool - Dashboard</title>
+    <title>Dashboard - FitoraBase</title>
     <link rel="stylesheet" href="Dashboard.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
   </head>
 
   <body>
     <div class="logo">
-      <img src="fitoralogo.png" width="150">
+      <img src="fitoralogo.png" width="150" alt="FitoraBase Logo">
     </div>
 
     <!-- Navigation bar -->
@@ -19,37 +19,45 @@
       <a href="Reports.html">Reports and analytics</a>
     </div>
 
-    <!-- Profile card -->
-    <div class="card">
-      <img src="profile-icon-design-free-vector.jpg" alt="Profile Picture" style="width:100%">
-      <h1 id="userName">name</h1>
-      <p class="title">Current stats</p>
-      <p id="age">Age: </p>
-      <p id="gender">Gender: </p>
-      <p id="weight">Weight: </p>
-      <p id="height">Height: </p>
+    <!-- Main content container -->
+    <div class="main-container">
+      <!-- Profile card -->
+      <div class="card">
+        <img src="profile-icon-design-free-vector.jpg" alt="Profile Picture">
+        <h1 id="userName">name</h1>
+        <p class="title">Current stats</p>
+        <p id="age">Age: </p>
+        <p id="gender">Gender: </p>
+        <p id="weight">Weight: </p>
+        <p id="height">Height: </p>
+      </div>
+
+      <!-- Nutrition table container -->
+       
+        <table id="nutritionTable">
+          <h1 id="food-overview">Food Overview</h1>
+          <thead>
+            <tr>
+              <th>Food</th>
+              <th>Meal Type</th>
+              <th>Quantity</th>
+              <th>Date</th>
+              <th>Water Intake (ml)</th>
+            </tr>
+        <tr class="totals">
+          <td id="foodName"></td> 
+          <td id="mealType"></td>
+          <td id="totalQuantity"></td>
+          <td id="entryDate"></td>
+          <td id="waterIntake"></td>
+             </tr>
+          </thead>
+          <tbody id="nutritionTableBody">
+            <!-- Entries appended here -->
+          </tbody>
+        </table>
     </div>
 
-    <!-- Nutrition table -->
-    <table id="nutritionTable">
-      <thead>
-        <tr>
-          <th>Food</th>
-          <th>Calories</th>
-          <th>Protein (g)</th>
-          <th>Carbs (g)</th>
-          <th>Fat (g)</th>
-          <th>Sugar (g)</th>
-          <th>Potassium (mg)</th>
-          <th>Fiber (g)</th>
-        </tr>
-      </thead>
-      <tbody id="nutritionTableBody">
-        <!-- Entries appended here -->
-      </tbody>
-    </table>
-
     <script src="js/dashboardinfo.js"></script>
-    <script src="js/dashboardnutrition.js"></script>
   </body>
 </html>
