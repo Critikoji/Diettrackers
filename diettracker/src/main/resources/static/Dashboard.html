@@ -1,63 +1,80 @@
 <!DOCTYPE html>
+
 <html>
-  <head>
-    <title>Dashboard - FitoraBase</title>
-    <link rel="stylesheet" href="Dashboard.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  </head>
+    <head>
+        <title>Arogya Diet Management tool</title>
+        <link rel="stylesheet" href="Dashboard.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
 
-  <body>
-    <div class="logo">
-      <img src="fitoralogo.png" width="150" alt="FitoraBase Logo">
-    </div>
+    <body>
+      <div class="logo"><img src="fitoralogo.png" width="150"></div>
+      
+      <!--Navigation bar-->
+      <div class="topnav">
+        <a href="Dashboard.html">Dashboard</a>
+        <a href="AddMeal.html">Add food/log meal </a>
+        <a href="MealPlan.html">Goals</a>
+        <a href="Reports.html">Reports and analytics</a>
+        <a href="Login.html" id="logout">Logout</a>
+      </div>
 
-    <!-- Navigation bar -->
-    <div class="topnav">
-      <a class="active" href="Dashboard.html">Dashboard</a>
-      <a href="AddMeal.html">Add food/log meal</a>
-      <a href="MealPlan.html">Goals</a>
-      <a href="Reports.html">Reports and analytics</a>
-    </div>
-
-    <!-- Main content container -->
-    <div class="main-container">
-      <!-- Profile card -->
+      <!--Profile card-->
       <div class="card">
-        <img src="profile-icon-design-free-vector.jpg" alt="Profile Picture">
+        <img src="profile-icon-design-free-vector.jpg" alt="Profile Picture" style="width:100%"/>
         <h1 id="userName">name</h1>
         <p class="title">Current stats</p>
         <p id="age">Age: </p>
         <p id="gender">Gender: </p>
         <p id="weight">Weight: </p>
-        <p id="height">Height: </p>
+        <p id="height">Height in Kg: </p>
       </div>
 
-      <!-- Nutrition table container -->
-       
-        <table id="nutritionTable">
-          <h1 id="food-overview">Food Overview</h1>
-          <thead>
-            <tr>
-              <th>Food</th>
-              <th>Meal Type</th>
-              <th>Quantity</th>
-              <th>Date</th>
-              <th>Water Intake (ml)</th>
-            </tr>
-        <tr class="totals">
-          <td id="foodName"></td> 
-          <td id="mealType"></td>
-          <td id="totalQuantity"></td>
-          <td id="entryDate"></td>
-          <td id="waterIntake"></td>
-             </tr>
-          </thead>
-          <tbody id="nutritionTableBody">
-            <!-- Entries appended here -->
-          </tbody>
-        </table>
-    </div>
+      <script src="js/dashboardinfo.js"></script>
 
-    <script src="js/dashboardinfo.js"></script>
-  </body>
+
+      <table class="nutritionTable">
+        <thead>
+          <tr>
+            <th>Food</th>
+            <th>Calories</th>
+            <th>Protein (g)</th>
+            <th>Carbs (g)</th>
+            <th>Fat (g)</th>
+            <th>Sugar (g)</th>
+            <th>Potassium (mg)</th>
+            <th>Fiber (g)</th>
+          </tr>
+        </thead>
+        <tbody id="nutritionTableBody">
+          <!-- Entries appended here -->
+        </tbody>
+      </table>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          // Load existing nutrition entries from localStorage
+          const nutritionTableBody = document.getElementById('nutritionTableBody');
+          const foodEntries = JSON.parse(localStorage.getItem('foodEntries') || '[]');
+
+          // Added the nutrition entries based on userinput
+          foodEntries.forEach(entry => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+              <td>${entry.foodName}</td>
+              <td>${entry.calories.toFixed(1)}</td>
+              <td>${entry.protein.toFixed(1)}</td>
+              <td>${entry.carbs.toFixed(1)}</td>
+              <td>${entry.fat.toFixed(1)}</td>
+              <td>${entry.sugar.toFixed(1)}</td>
+              <td>${entry.potassium.toFixed(0)}</td>
+              <td>${entry.fiber.toFixed(1)}</td>
+            `;
+            nutritionTableBody.appendChild(row);
+          });
+        });
+      </script>
+
+   
+    </body>
 </html>
