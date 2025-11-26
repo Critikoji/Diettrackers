@@ -4,7 +4,11 @@
 
 *Include a paragraph or two, agreed by all team members, on how well the group has worked together, and how well the project is progressing.*
 
+Each team member has mostly been in attendence during lab session to having a healthy discourse about the current progression of our project. Being able to delegate specific roles for certain parts of our project e.g. 1/2 of our members on the frontend and the other on the backend is an Integral aspect within our working framework for both clarication and efficiency. Establishing this has helped shaped a partially fulfilling output of our finallised product. Team members have also been able to showcase communication both virtually and in-person. This was accomplished via social networks to essentially keep in touch and support each other regardless of their inability to do certain tasks without some of assistance. Members have also shown to utilise Tuleap for simple project management obligations which includes consistenly assing iterative weekly tasks for their own personal monitoring of progress.
+
 *Discuss the scrum meetings, and what could make them more efficient (if anything).*
+
+Scrum meetings are a iterative process which 
 
 *Highlight any communication issues that might be affecting the project.*
 
@@ -15,6 +19,7 @@
 *In this section include a screenshot of a sprint-burndown chart for each of your completed sprints.*
 
 *For each sprint, include links to the standup meetings (recorded on Tuleap, hopefully) associated with each sprint.*
+
 
 ## Burndown-Charts Discussion
 *Add a discussion of what the burndown charts indicate, and how your team might improve their velocity / estimation ability in future sprints.*
