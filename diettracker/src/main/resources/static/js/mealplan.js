@@ -1,125 +1,36 @@
-// mealplan.js
+// js/mealplan.js
 
-const API_BASE = "http://localhost:8081/api";
+const API_BASE = "http://localhost:8081";
 
-function getLoggedInUserId() {
-  const raw = localStorage.getItem("user");
-  if (!raw) return null;
-  try {
-    const user = JSON.parse(raw);
-    return user.userId ?? user.userid ?? user.id ?? null;
-  } catch (e) {
-    console.error("Failed to parse user from localStorage:", e);
-    return null;
-  }
-}
-
-async function fetchJson(url, options = {}) {
-  const res = await fetch(url, options);
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} for ${url}`);
-  }
-  return res.json();
-}
-
-function renderMealPlans(plans) {
-  const list = document.getElementById("mealPlansList");
-  if (!list) {
-    console.warn("mealPlansList element not found.");
+document.addEventListener("DOMContentLoaded", () => {
+  const storedUser = JSON.parse(localStorage.getItem("user") || "null");
+  if (!storedUser || !storedUser.userId) {
+    console.error("No logged-in user for meal plans.");
     return;
   }
+  const userId = storedUser.userId;
 
-  list.innerHTML = "";
-
-  if (!plans || plans.length === 0) {
-    const li = document.createElement("li");
-    li.textContent = "No meal plans yet. Create one using the form above.";
-    list.appendChild(li);
-    return;
+  const form = document.getElementById("mealPlanForm");
+  if (form) {
+    form.addEventListener("submit", (e) =>
+      handleCreateMealPlan(e, userId)
+    );
   }
 
-  plans.forEach(plan => {
-    const planId = plan.planId ?? plan.planid ?? plan.id;
-    const name = plan.planName ?? plan.name ?? "Untitled plan";
-    const description = plan.description ?? "";
+  loadUserMealPlans(userId);
+});
 
-    const li = document.createElement("li");
-    li.classList.add("meal-plan-item");
-    li.innerHTML = `
-      <div>
-        <strong>${name}</strong><br>
-        <span>${description}</span>
-      </div>
-      <button type="button" class="delete-mealplan-btn">Delete</button>
-    `;
-
-    const deleteBtn = li.querySelector(".delete-mealplan-btn");
-    if (deleteBtn && planId != null) {
-      deleteBtn.addEventListener("click", () => deleteMealPlan(planId));
-    }
-
-    list.appendChild(li);
-  });
-}
-
-async function loadMealPlans() {
-  const userId = getLoggedInUserId();
-  if (!userId) {
-    console.warn("User not logged in – cannot load meal plans.");
-    return;
-  }
-
-  try {
-    const res = await fetchJson(`${API_BASE}/mealplan/user/${userId}`);
-    if (!res.success) {
-      throw new Error(res.message || "Failed to fetch meal plans");
-    }
-    renderMealPlans(res.data || []);
-  } catch (err) {
-    console.error("Error loading meal plans:", err);
-  }
-}
-
-async function deleteMealPlan(planId) {
-  if (!confirm("Are you sure you want to delete this meal plan?")) return;
-
-  try {
-    const res = await fetchJson(`${API_BASE}/mealplan/${planId}`, {
-      method: "DELETE"
-    });
-    if (!res.success) {
-      alert("Failed to delete meal plan: " + (res.message || "Unknown error"));
-    } else {
-      await loadMealPlans();
-    }
-  } catch (err) {
-    console.error("Error deleting meal plan:", err);
-    alert("Error deleting meal plan: " + err.message);
-  }
-}
-
-async function handleMealPlanSubmit(event) {
+async function handleCreateMealPlan(event, userId) {
   event.preventDefault();
 
-  const userId = getLoggedInUserId();
-  if (!userId) {
-    alert("You must be logged in to create meal plans.");
-    return;
-  }
+  const nameEl = document.getElementById("planName");
+  const descEl = document.getElementById("planDescription");
 
-  const nameInput = document.getElementById("plan-name");
-  const descInput = document.getElementById("plan-description");
-
-  if (!nameInput || !descInput) {
-    alert("Meal plan form inputs are missing from the page.");
-    return;
-  }
-
-  const planName = nameInput.value.trim();
-  const description = descInput.value.trim();
+  const planName = nameEl?.value?.trim();
+  const description = descEl?.value?.trim() || "";
 
   if (!planName) {
-    alert("Please enter a name for the meal plan.");
+    alert("Please enter a plan name.");
     return;
   }
 
@@ -127,32 +38,276 @@ async function handleMealPlanSubmit(event) {
     userId: userId,
     planName: planName,
     description: description
+    // totalCalories is handled by backend / DB if needed
   };
 
   try {
-    const res = await fetchJson(`${API_BASE}/mealplan/create`, {
+    const res = await fetch(`${API_BASE}/api/mealplan/create`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
+    const json = await res.json();
 
-    if (!res.success) {
-      alert("Failed to create meal plan: " + (res.message || "Unknown error"));
+    if (!json.success) {
+      alert("Failed to create meal plan: " + (json.message || "Unknown error"));
       return;
     }
 
+    alert("Meal plan created.");
     event.target.reset();
-    await loadMealPlans();
+    loadUserMealPlans(userId);
   } catch (err) {
     console.error("Error creating meal plan:", err);
     alert("Error creating meal plan: " + err.message);
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("mealPlanForm");
-  if (form) {
-    form.addEventListener("submit", handleMealPlanSubmit);
+async function loadUserMealPlans(userId) {
+  const container = document.getElementById("mealPlansContainer");
+  if (!container) return;
+
+  container.innerHTML = "<p>Loading meal plans...</p>";
+
+  try {
+    const res = await fetch(`${API_BASE}/api/mealplan/user/${userId}`);
+    const json = await res.json();
+
+    if (!json.success) {
+      throw new Error(json.message || "Failed to fetch meal plans");
+    }
+
+    const plans = json.data || [];
+    if (!plans.length) {
+      container.innerHTML =
+        "<p>No meal plans yet. Create one using the form above.</p>";
+      return;
+    }
+
+    // Load all foods once for name/macros lookup
+    const foodsRes = await fetch(`${API_BASE}/api/food/all`);
+    const foodsJson = await foodsRes.json();
+    const foods = foodsJson.success ? foodsJson.data || [] : [];
+    const foodMap = new Map();
+    foods.forEach((f) => {
+      const id = f.foodId ?? f.foodid;
+      if (id != null) foodMap.set(id, f);
+    });
+
+    container.innerHTML = "";
+    for (const plan of plans) {
+      const planId = plan.planId ?? plan.planid;
+      const planName = plan.planName ?? plan.plan_name ?? "Unnamed plan";
+      const description = plan.description ?? "";
+      const totalCalories = plan.totalCalories ?? plan.total_calories ?? null;
+
+      const card = document.createElement("div");
+      card.className = "meal-plan-card";
+      card.innerHTML = `
+        <h3>${planName}</h3>
+        <p>${description || "<em>No description</em>"}</p>
+        <p><strong>Total calories:</strong> ${
+          totalCalories != null ? totalCalories.toFixed(1) : "N/A"
+        }</p>
+
+        <div class="meal-plan-items" id="plan-items-${planId}">
+          <p>Loading items...</p>
+        </div>
+
+        <form class="add-item-form" data-plan-id="${planId}">
+          <h4>Add food to plan</h4>
+          <label>
+            Food ID:
+            <input type="number" name="foodId" min="1" required>
+          </label>
+          <label>
+            Quantity:
+            <input type="number" name="quantity" step="0.1" min="0.1" required>
+          </label>
+          <button type="submit">Add item</button>
+        </form>
+
+        <button type="button" class="delete-plan-btn" data-plan-id="${planId}">
+          Delete plan
+        </button>
+      `;
+
+      // Attach add-item handler
+      const addItemForm = card.querySelector(".add-item-form");
+      addItemForm.addEventListener("submit", (e) =>
+        handleAddMealItem(e, planId)
+      );
+
+      // Attach delete button handler
+      const deleteBtn = card.querySelector(".delete-plan-btn");
+      deleteBtn.addEventListener("click", () => deleteMealPlan(planId, userId));
+
+      container.appendChild(card);
+
+      // Load items for this plan (after card added so container exists)
+      loadMealItemsForPlan(planId, foodMap);
+    }
+  } catch (err) {
+    console.error("Error loading meal plans:", err);
+    container.innerHTML = `<p>Error: ${
+      err.message || "Could not load meal plans."
+    }</p>`;
   }
-  loadMealPlans();
-});
+}
+
+async function loadMealItemsForPlan(planId, foodMap) {
+  const itemsDiv = document.getElementById(`plan-items-${planId}`);
+  if (!itemsDiv) return;
+
+  itemsDiv.innerHTML = "<p>Loading items...</p>";
+
+  try {
+    const res = await fetch(`${API_BASE}/api/mealitem/plan/${planId}`);
+    const json = await res.json();
+
+    if (!json.success) {
+      throw new Error(json.message || "Failed to fetch meal items");
+    }
+
+    const items = json.data || [];
+    if (!items.length) {
+      itemsDiv.innerHTML = "<p>No items in this plan yet.</p>";
+      return;
+    }
+
+    const list = document.createElement("ul");
+
+    items.forEach((item) => {
+      const mealItemId = item.mealItemId ?? item.meal_item_id;
+      const foodId = item.foodId ?? item.foodid;
+      const quantity = item.quantity ?? 1;
+
+      const food = foodMap.get(foodId);
+      const name = food
+        ? food.foodName ?? food.foodname ?? `Food #${foodId}`
+        : `Food #${foodId}`;
+
+      const li = document.createElement("li");
+      li.innerHTML = `
+        ${name} (x${quantity})
+        <button type="button" data-item-id="${mealItemId}">Remove</button>
+      `;
+
+      const btn = li.querySelector("button");
+      btn.addEventListener("click", () =>
+        deleteMealItem(mealItemId, planId, foodMap)
+      );
+
+      list.appendChild(li);
+    });
+
+    itemsDiv.innerHTML = "";
+    itemsDiv.appendChild(list);
+  } catch (err) {
+    console.error("Error loading meal items:", err);
+    itemsDiv.innerHTML = `<p>Error: ${
+      err.message || "Could not load meal items."
+    }</p>`;
+  }
+}
+
+async function handleAddMealItem(event, planId) {
+  event.preventDefault();
+
+  const form = event.target;
+  const foodIdVal = form.foodId.value;
+  const quantityVal = form.quantity.value;
+
+  const foodId = parseInt(foodIdVal, 10);
+  const quantity = parseFloat(quantityVal);
+
+  if (!foodId || isNaN(quantity) || quantity <= 0) {
+    alert("Please enter a valid food id and quantity.");
+    return;
+  }
+
+  const payload = {
+    planId: planId,
+    foodId: foodId,
+    quantity: quantity
+  };
+
+  try {
+    const res = await fetch(`${API_BASE}/api/mealitem/add`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+
+    if (!json.success) {
+      alert("Failed to add item: " + (json.message || "Unknown error"));
+      return;
+    }
+
+    alert("Item added.");
+    form.reset();
+
+    // Reload items for the plan
+    // Re-use a minimal foods map: reload foods quickly to keep fresh
+    const foodsRes = await fetch(`${API_BASE}/api/food/all`);
+    const foodsJson = await foodsRes.json();
+    const foods = foodsJson.success ? foodsJson.data || [] : [];
+    const foodMap = new Map();
+    foods.forEach((f) => {
+      const id = f.foodId ?? f.foodid;
+      if (id != null) foodMap.set(id, f);
+    });
+
+    loadMealItemsForPlan(planId, foodMap);
+  } catch (err) {
+    console.error("Error adding meal item:", err);
+    alert("Error adding item: " + err.message);
+  }
+}
+
+async function deleteMealPlan(planId, userId) {
+  if (!confirm("Delete this meal plan (and all its items)?")) return;
+
+  try {
+    const res = await fetch(`${API_BASE}/api/mealplan/${planId}`, {
+      method: "DELETE"
+    });
+    const json = await res.json();
+
+    if (!json.success) {
+      alert("Failed to delete plan: " + (json.message || "Unknown error"));
+      return;
+    }
+
+    alert("Meal plan deleted.");
+    loadUserMealPlans(userId);
+  } catch (err) {
+    console.error("Error deleting meal plan:", err);
+    alert("Error: " + err.message);
+  }
+}
+
+async function deleteMealItem(mealItemId, planId, foodMap) {
+  if (!confirm("Remove this item from the plan?")) return;
+
+  try {
+    const res = await fetch(`${API_BASE}/api/mealitem/${mealItemId}`, {
+      method: "DELETE"
+    });
+    const json = await res.json();
+
+    if (!json.success) {
+      alert("Failed to delete item: " + (json.message || "Unknown error"));
+      return;
+    }
+
+    alert("Item removed.");
+
+    // Reload the items for this plan
+    loadMealItemsForPlan(planId, foodMap);
+  } catch (err) {
+    console.error("Error deleting meal item:", err);
+    alert("Error: " + err.message);
+  }
+}

@@ -1,171 +1,147 @@
-// goals.js
+// js/goals.js
 
-const API_BASE = "http://localhost:8081/api";
+const API_BASE = "http://localhost:8081";
 
-function getLoggedInUserId() {
-  const raw = localStorage.getItem("user");
-  if (!raw) return null;
-  try {
-    const user = JSON.parse(raw);
-    return user.userId ?? user.userid ?? user.id ?? null;
-  } catch (e) {
-    console.error("Failed to parse user from localStorage:", e);
-    return null;
-  }
-}
-
-async function fetchJson(url, options = {}) {
-  const res = await fetch(url, options);
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} for ${url}`);
-  }
-  return res.json();
-}
-
-function renderGoals(goals) {
-  const list = document.getElementById("goalsList");
-  if (!list) {
-    console.warn("goalsList element not found.");
+document.addEventListener("DOMContentLoaded", () => {
+  const storedUser = JSON.parse(localStorage.getItem("user") || "null");
+  if (!storedUser || !storedUser.userId) {
+    console.error("No logged-in user for goals.");
     return;
   }
+  const userId = storedUser.userId;
 
-  list.innerHTML = "";
-
-  if (!goals || goals.length === 0) {
-    const li = document.createElement("li");
-    li.textContent = "No goals yet. Add one using the form above.";
-    list.appendChild(li);
-    return;
+  const form = document.getElementById("goalForm");
+  if (form) {
+    form.addEventListener("submit", (e) =>
+      handleCreateGoal(e, userId)
+    );
   }
 
-  goals.forEach(goal => {
-    const goalId = goal.goalId ?? goal.goalid ?? goal.id;
-    const nutrient = goal.nutrient ?? "Unknown nutrient";
-    const target =
-      goal.target ?? goal.targetValue ?? goal.target_value ?? "N/A";
-    const startDate = goal.startDate ?? goal.start_date ?? "";
-    const endDate = goal.endDate ?? goal.end_date ?? "";
+  loadUserGoals(userId);
+});
 
-    const li = document.createElement("li");
-    li.classList.add("goal-item");
-    li.innerHTML = `
-      <span>
-        <strong>${nutrient}</strong> – Target: ${target}
-        (${startDate || "?"} to ${endDate || "?"})
-      </span>
-      <button type="button" class="delete-goal-btn">Delete</button>
-    `;
-
-    const deleteBtn = li.querySelector(".delete-goal-btn");
-    if (deleteBtn && goalId != null) {
-      deleteBtn.addEventListener("click", () => deleteGoal(goalId));
-    }
-
-    list.appendChild(li);
-  });
-}
-
-async function loadGoals() {
-  const userId = getLoggedInUserId();
-  if (!userId) {
-    console.warn("User not logged in – cannot load goals.");
-    return;
-  }
-
-  try {
-    const res = await fetchJson(`${API_BASE}/goal/user/${userId}`);
-    if (!res.success) {
-      throw new Error(res.message || "Failed to fetch goals");
-    }
-    renderGoals(res.data || []);
-  } catch (err) {
-    console.error("Error loading goals:", err);
-  }
-}
-
-async function deleteGoal(goalId) {
-  if (!confirm("Are you sure you want to delete this goal?")) return;
-
-  try {
-    const res = await fetchJson(`${API_BASE}/goal/${goalId}`, {
-      method: "DELETE"
-    });
-    if (!res.success) {
-      alert("Failed to delete goal: " + (res.message || "Unknown error"));
-    } else {
-      await loadGoals();
-    }
-  } catch (err) {
-    console.error("Error deleting goal:", err);
-    alert("Error deleting goal: " + err.message);
-  }
-}
-
-async function handleGoalSubmit(event) {
+async function handleCreateGoal(event, userId) {
   event.preventDefault();
 
-  const userId = getLoggedInUserId();
-  if (!userId) {
-    alert("You must be logged in to create goals.");
-    return;
-  }
+  const nutrientEl = document.getElementById("goalNutrient");
+  const targetEl = document.getElementById("goalTarget");
+  const startEl = document.getElementById("goalStart");
+  const endEl = document.getElementById("goalEnd");
 
-  const nutrientInput = document.getElementById("goal-nutrient");
-  const targetInput = document.getElementById("goal-target");
-  const startDateInput = document.getElementById("goal-start-date");
-  const endDateInput = document.getElementById("goal-end-date");
+  const nutrient = nutrientEl?.value?.trim();
+  const targetValue = parseFloat(targetEl?.value || "0");
+  const startDate = startEl?.value || null; // "YYYY-MM-DD"
+  const endDate = endEl?.value || null;
 
-  if (!nutrientInput || !targetInput || !startDateInput || !endDateInput) {
-    alert("Goal form inputs are missing from the page.");
-    return;
-  }
-
-  const nutrient = nutrientInput.value.trim();
-  const target = parseFloat(targetInput.value);
-  const startDate = startDateInput.value; // "YYYY-MM-DD"
-  const endDate = endDateInput.value;
-
-  if (!nutrient || !Number.isFinite(target) || !startDate || !endDate) {
-    alert("Please fill in all goal fields correctly.");
+  if (!nutrient || isNaN(targetValue)) {
+    alert("Please select a nutrient and enter a valid target.");
     return;
   }
 
   const payload = {
     userId: userId,
-    nutrient: nutrient,
-    startDate: startDate,
-    endDate: endDate,
-    // The DTO in your backend has both target and targetValue;
-    // send both so whichever is used gets a value.
-    target: target,
-    targetValue: target
+    nutrient: nutrient,          // maps to nutrient_name
+    startDate: startDate,        // maps to start_date
+    endDate: endDate,            // maps to end_date
+    targetValue: targetValue     // maps to target_value
   };
 
   try {
-    const res = await fetchJson(`${API_BASE}/goal/create`, {
+    const res = await fetch(`${API_BASE}/api/goal/create`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
 
-    if (!res.success) {
-      alert("Failed to create goal: " + (res.message || "Unknown error"));
+    const json = await res.json();
+    if (!json.success) {
+      alert("Failed to create goal: " + (json.message || "Unknown error"));
       return;
     }
 
-    // Clear form and reload goals
+    alert("Goal created!");
+    // Reset form
     event.target.reset();
-    await loadGoals();
+    // Reload list
+    loadUserGoals(userId);
   } catch (err) {
     console.error("Error creating goal:", err);
     alert("Error creating goal: " + err.message);
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("goalForm");
-  if (form) {
-    form.addEventListener("submit", handleGoalSubmit);
+async function loadUserGoals(userId) {
+  const tbody = document.getElementById("goalsTableBody");
+  if (!tbody) return;
+
+  tbody.innerHTML = "<tr><td colspan='6'>Loading...</td></tr>";
+
+  try {
+    const res = await fetch(`${API_BASE}/api/goal/user/${userId}`);
+    const json = await res.json();
+
+    if (!json.success) {
+      throw new Error(json.message || "Failed to fetch goals");
+    }
+
+    const goals = json.data || [];
+    tbody.innerHTML = "";
+
+    if (!goals.length) {
+      tbody.innerHTML =
+        "<tr><td colspan='6'>No goals yet. Create your first goal!</td></tr>";
+      return;
+    }
+
+    goals.forEach((goal) => {
+      const goalId = goal.goalId ?? goal.goalid;
+      const nutrientName = goal.nutrientName ?? goal.nutrient ?? "N/A";
+      const goalType = goal.goalType ?? "Nutrient";
+      const targetVal = goal.targetValue ?? goal.target ?? 0;
+      const start = goal.startDate ?? "";
+      const end = goal.endDate ?? "";
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${goalId}</td>
+        <td>${goalType}</td>
+        <td>${nutrientName}</td>
+        <td>${targetVal}</td>
+        <td>${start} – ${end}</td>
+        <td>
+          <button type="button" data-goal-id="${goalId}">Delete</button>
+        </td>
+      `;
+      const btn = tr.querySelector("button");
+      btn.addEventListener("click", () => deleteGoal(goalId, userId));
+      tbody.appendChild(tr);
+    });
+  } catch (err) {
+    console.error("Error loading goals:", err);
+    tbody.innerHTML = `<tr><td colspan="6">Error: ${
+      err.message || "Could not load goals."
+    }</td></tr>`;
   }
-  loadGoals();
-});
+}
+
+async function deleteGoal(goalId, userId) {
+  if (!confirm("Delete this goal?")) return;
+
+  try {
+    const res = await fetch(`${API_BASE}/api/goal/${goalId}`, {
+      method: "DELETE"
+    });
+    const json = await res.json();
+
+    if (!json.success) {
+      alert("Failed to delete goal: " + (json.message || "Unknown error"));
+      return;
+    }
+
+    alert("Goal deleted.");
+    loadUserGoals(userId);
+  } catch (err) {
+    console.error("Error deleting goal:", err);
+    alert("Error deleting goal: " + err.message);
+  }
+}
