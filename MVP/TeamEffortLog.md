@@ -22,13 +22,18 @@
 *Repeat for each team member, i.e. with more subheadings "Sprint1, Sprint2, ... Sprint N"*
 
 
----
-Line seperator will be deleted once everyone inputs their detail here 
 
 ## Kelvin Quaye
 
 ### Sprint 1 (University Week 2-4):
 * *Completed the moodle exercise command-line quiz. It was set and completed on Sprint 1. It took 20 minutes. Additionally learned to integrate GitLab to both the command line and VSCode IDE (https://csee-tuleap.essex.ac.uk/plugins/tracker/?aid=5706)* 
+
+### Sprint 2 (University Week 5+6)
+* *Created user stories and and assigned multiple short-term tasks for members to update in theier own time. (Peding)*
+* *Created the Database Schema with all the necessary tables for the website using MYSQL. It was took 1 hour and 30 miinutes. Database is in 3NF (https://csee-tuleap.essex.ac.uk/plugins/tracker/?aid=7906&group_id=683#followup_30302)
+
+### Sprint 3 (University Week 7-9)
+* *Tweaked the Spring-Boot API's to satisfy database structures and connected it to the frontend (Pending...)
 
 ## Oluwasetemi D Bamidele
 
