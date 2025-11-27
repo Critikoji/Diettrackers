@@ -1,47 +1,51 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>Add and Log Foods - FitoraBase</title>
-    <link rel="stylesheet" href="Dashboard.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="AddMeal.css">
-  </head>
-  <body>
-    <div class="logo">
-      <img src="fitoralogo.png" width="150">
-    </div>
 
-      <!--Navigation bar-->
-      <div class="topnav">
-        <a href="Dashboard.html">Dashboard</a>
-        <a href="AddMeal.html">Add food/log meal </a>
-        <a href="MealPlan.html">Goals</a>
-        <a href="Reports.html">Reports and analytics</a>
-        <a href="Login.html" id="logout">Logout</a>
-      </div>
+<head>
+  <title>Add and Log Foods - FitoraBase</title>
+  <link rel="stylesheet" href="Dashboard.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="AddMeal.css">
+  <link rel="icon" type="image/x-icon" href="fitoralogo.png">
+</head>
 
+<body>
+  <div class="logo">
+    <img src="fitoralogo.png" width="150">
+  </div>
+
+  <!-- Navigation bar -->
+  <div class="topnav">
+    <a href="Dashboard.html">Dashboard</a>
+    <a href="AddMeal.html">Add food/log meal</a>
+    <a href="MealPlan.html">Goals</a>
+    <a href="Report.html">Reports and analytics</a>
+    <a href="fitorabase.html">Nutrition Tracker</a>
+    <a href="Login.html" id="logout">Logout</a>
+  </div>
+
+  <div class="diary-container">
+    <!-- Add entry form -->
     <div class="main">
       <h3>Log a meal</h3>
       <form id="diaryForm">
-        <label>Food Name:</label>
-        <input type="text" id="foodName" required>
+        <label>Entry Name:</label>
+        <input type="text" id="foodName" placeholder="Enter a meal/food name" required>
 
         <label>Meal Type:</label>
         <select id="mealType">
-          <option value="BREAKFAST">Breakfast</option>
-          <option value="LUNCH">Lunch</option>
-          <option value="DINNER">Dinner</option>
-          <option value="SNACK">Snack</option>
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Dinner">Dinner</option>
+          <option value="Snack">Snack</option>
+          <option value="Desert">Desert</option>
         </select>
 
         <label>Quantity (portions):</label>
-        <input type="number" step="0.1" id="quantity" value="1" required>
+        <input type="number" step="0.1" id="quantity" placeholder="Enter a number" required>
 
         <label>Date:</label>
         <input type="date" id="entryDate" required>
-
-        <label>Water Intake (ml):</label>
-        <input type="number" id="water" value="0">
 
         <div class="wrap">
           <button type="submit">Add Entry</button>
@@ -49,6 +53,28 @@
       </form>
     </div>
 
-    <script src="js/diary.js"></script>
-  </body>
+    <!-- Food log table -->
+    <div class="food-log">
+      <h3>Food Log</h3>
+      <table id="diaryTable">
+        <thead>
+          <tr>
+            <th>Entry Name</th>
+            <th>Meal Type</th>
+            <th>Quantity</th>
+            <th>Date</th>
+            <th>Action</th> 
+          </tr>
+        </thead>
+        <tbody id="diaryTableBody">
+          <tr>
+            <td colspan="5">Loading foods...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script src="js/diaryrequest.js"></script>
+</body>
+
 </html>

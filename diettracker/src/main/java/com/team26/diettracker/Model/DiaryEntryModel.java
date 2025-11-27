@@ -4,9 +4,10 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class DiaryEntryModel {
-    private int entryid;
+    private int entryId;
     private int userid; // linked to the user
-    private int food_id; // linked to the food item 
+    private int food_id; // linked to the food item
+    private String entryName;
     private String meal_type; // e.g., breakfast, lunch, dinner, snack
     private double quantity;
     private LocalDate entry_Date;
@@ -15,10 +16,10 @@ public class DiaryEntryModel {
 
 
     public int getEntryId() {
-        return entryid;
+        return entryId;
     }
-    public void setEntryId(int entryid) {
-        this.entryid = entryid;
+    public void setEntryId(int entryId) {
+        this.entryId = entryId;
     }
 
     public int getUserId() {
@@ -33,6 +34,13 @@ public class DiaryEntryModel {
     }
     public void setFoodId(int food_id) {
         this.food_id = food_id;
+    }
+
+    public String getEntryName() {
+        return entryName;
+    }
+    public void setEntryName(String entryName) {
+        this.entryName = entryName;
     }
 
     public String getMealType() {

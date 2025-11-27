@@ -19,6 +19,7 @@
     async function handleCreateGoal(event, userId) {
       event.preventDefault();
 
+      const goalType = document.getElementById("goalType").value.trim();
       const nutrient = document.getElementById("goalNutrient").value.trim();
       const targetValue = parseFloat(document.getElementById("goalTarget").value);
       const startDate = document.getElementById("goalStart").value;
@@ -29,10 +30,9 @@
         return;
       } 
 
-      // Payload matches GoalRequest backend fields
       const payload = {
         userID: userId,
-        goalType: "Nutrient",
+        goalType: goalType,
         nutrient: nutrient,
         target: targetValue,
         startDate: startDate,
@@ -76,14 +76,13 @@
         tbody.innerHTML = "";
 
         if (!goals.length) {
-          tbody.innerHTML = "<tr><td colspan='6'>No goals yet. Create your first goal!</td></tr>";
+          tbody.innerHTML = "<tr><td colspan='6'>No entries yet. </td></tr>";
           return;
         }
 
         goals.forEach(goal => {
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td>${goal.goalId}</td>
             <td>${goal.goalType}</td>
             <td>${goal.nutrientName}</td>
             <td>${goal.targetValue}</td>

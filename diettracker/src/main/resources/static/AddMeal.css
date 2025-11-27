@@ -1,162 +1,156 @@
 /*@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap');*/
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
-
 .logo {
-    position: relative;
-    top: 10px;
-    text-align: center;
-    z-index: 1;
-    color: #00b500ff;
-    font-weight: bold;
-
+  position: relative;
+  top: 10px;
+  text-align: center;
 }
 /* Reset all default spacing */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
-
-html, body {
-  height: 00%;
-  width: 100%;
   font-family: "Poppins", sans-serif;
 }
 
-/* Add a black background color to the top navigation */
-.topnav {
-    position: relative;
-    top: 10px;
-    background-color: #00b500ff;
-    overflow: hidden;
-  }
-  
-  /* Style the links inside the navigation bar */
-  .topnav a {
-    float: left;
-  }
-  
-  /* Change the color of links on hover */
-  .topnav a:hover {
-    color: black;
-  }
-
-  .topnav a#logout {
-    float: right;
-  }
-  
-.main {
-  background: white;
-  max-width: 460px;
-  width: 100%;
-  border-radius: 20px;
-  padding: 10px 35px 10px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.12), 0 5px 15px rgba(0,0,0,0.08);
-  text-align: center;
-  position: relative;
-  left: 60vh;
-  top: 20px;
+body {
+  background: #f3f3f3;
 }
 
-.main h3 {
-  color: #00b500;
+.topnav {
+  position: relative;
+  top: 10px;
+  background-color: #00b500;
+  overflow: hidden;
+}
+  /* Style the links inside the navigation bar */
+.topnav a {
+  float: left;
+}
+/* Change the color of links on hover */
+.topnav a:hover {
+  color: black;
+}
+
+.topnav a#logout {
+  float: right;
+}
+
+
+.diary-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;  
+  align-items: flex-start;
+  gap: 30px;
+  padding: 40px 60px;
+}
+
+/* Card styling*/
+.main, .food-log {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 5px 30px rgb(200, 200, 200);
+  width: 45%;           
+  min-width: 100px;     
+  box-sizing: border-box;
+  text-align: center;
+  right: 100px;
+  position: relative;
+}
+
+.main h3, .food-log h3 {
+  color: #28a745;
   font-weight: 700;
   font-size: 1.8rem;
-  text-align: center;
-  margin-bottom: 25px;
-  letter-spacing: 0.05em;
+  margin-bottom: 20px;
 }
 
-/* Form styling */
-form#diaryForm {
-  display: flex;
-  flex-direction: column;
-}
 
-/*Label styling*/
+
+/* Diary Form */
 form#diaryForm label {
   display: block;
   margin-top: 20px;
-  font-weight: 600;
-  color: #333;
   text-align: left;
-  bottom: 30px;
-  position: relative;
+  font-weight: 500;
+  color: #333;
 }
 
-/* Inputs & Selections */
+ /* Diary form for data types*/
 form#diaryForm input[type="number"],
 form#diaryForm input[type="text"],
 form#diaryForm input[type="date"],
 form#diaryForm select {
-  width: 100%;
   padding: 12px 20px;
   border-radius: 15px;
-  border: 2px solid rgb(145, 145, 145);
+  border: 2px solid rgb(145,145,145);
   font-size: 16px;
   outline: none;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  bottom: 30px;
-  position: relative;
+  width: 100%;
 }
 
-form#diaryForm input[type="number"]:focus,
-form#diaryForm input[type="date"]:focus,
-form#diaryForm select:focus {
-  border-color: black;
 
-}
-
-.wrap {
-  display: flex;
-  justify-content: center;
-  margin-top: 25px;
-}
-
-/* Submit button */
 form#diaryForm button {
-  background-color: #00b500;
+  background-color: #28a745;
   color: white;
-  font-weight: 700;
-  font-size: 1rem;
-  padding: 15px 45px;
-  border-radius: 15px;
+  padding: 10px 25px;
   border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  margin-top: 20px;
   cursor: pointer;
-  letter-spacing: 1.4px;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
-  user-select: none;
-  font-family: "Poppins", sans-serif;
-  width: 220px;
-  max-width: 100%;
-  bottom: 30px;
-  position: relative;
+  transition: background-color 0.25s ease;
 }
 
 form#diaryForm button:hover {
-background-color: #45a049;
+  background-color: #218838;
+}
+
+table {
+  width: 100%;
+  min-width: 60px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(0, 181, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+table thead th {
+  background-color: #00b500;
+  color: white;
+  font-weight: 700;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #ccc;
+  text-align: center;
 }
 
 /* Responsive tweaks */
 @media (max-width: 768px) {
-  .topnav {
+  .diary-container {
     flex-direction: column;
-    border-radius: 0;
-    gap: 12px;
-    padding: 15px 0;
-  }
-  .topnav a {
-    max-width: none;
-    width: 100%;
-    padding: 15px 0;
-  }
-  .main {
-    padding: 30px 25px;
-    border-radius: 15px;
+    padding: 10px 15px;
   }
 
-  form#diaryForm label {
-    text-align: left;
+  .main, .food-log {
+    width: 100%;
+  }
+
+  .topnav {
+    flex-direction: column;
+    max-width: 100%;
+    border-radius: 0;
+  }
+  .topnav a {
+    width: 100%;
+    padding: 15px 0;
   }
 
   form#diaryForm button {

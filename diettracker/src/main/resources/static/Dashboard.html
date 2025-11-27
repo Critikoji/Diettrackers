@@ -2,9 +2,10 @@
 
 <html>
     <head>
-        <title>Arogya Diet Management tool</title>
+        <title>Homepage - FitoraBase</title>
         <link rel="stylesheet" href="Dashboard.css">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="umage/x-icon" href="fitoralogo.png">
     </head>
 
     <body>
@@ -15,13 +16,14 @@
         <a href="Dashboard.html">Dashboard</a>
         <a href="AddMeal.html">Add food/log meal </a>
         <a href="MealPlan.html">Goals</a>
-        <a href="Reports.html">Reports and analytics</a>
+        <a href="Report.html">Reports and analytics</a>
+        <a href="fitorabase.html">Nutrition Tracker</a>
         <a href="Login.html" id="logout">Logout</a>
       </div>
 
       <!--Profile card-->
       <div class="card">
-        <img src="profile-icon-design-free-vector.jpg" alt="Profile Picture" style="width:100%"/>
+        <img src="profile-icon-design-free-vector.jpg" alt="Profile Picture">
         <h1 id="userName">name</h1>
         <p class="title">Current stats</p>
         <p id="age">Age: </p>
@@ -31,50 +33,5 @@
       </div>
 
       <script src="js/dashboardinfo.js"></script>
-
-
-      <table class="nutritionTable">
-        <thead>
-          <tr>
-            <th>Food</th>
-            <th>Calories</th>
-            <th>Protein (g)</th>
-            <th>Carbs (g)</th>
-            <th>Fat (g)</th>
-            <th>Sugar (g)</th>
-            <th>Potassium (mg)</th>
-            <th>Fiber (g)</th>
-          </tr>
-        </thead>
-        <tbody id="nutritionTableBody">
-          <!-- Entries appended here -->
-        </tbody>
-      </table>
-
-      <script>
-        document.addEventListener('DOMContentLoaded', () => {
-          // Load existing nutrition entries from localStorage
-          const nutritionTableBody = document.getElementById('nutritionTableBody');
-          const foodEntries = JSON.parse(localStorage.getItem('foodEntries') || '[]');
-
-          // Added the nutrition entries based on userinput
-          foodEntries.forEach(entry => {
-            const row = document.createElement('tr');
-            row.innerHTML = `
-              <td>${entry.foodName}</td>
-              <td>${entry.calories.toFixed(1)}</td>
-              <td>${entry.protein.toFixed(1)}</td>
-              <td>${entry.carbs.toFixed(1)}</td>
-              <td>${entry.fat.toFixed(1)}</td>
-              <td>${entry.sugar.toFixed(1)}</td>
-              <td>${entry.potassium.toFixed(0)}</td>
-              <td>${entry.fiber.toFixed(1)}</td>
-            `;
-            nutritionTableBody.appendChild(row);
-          });
-        });
-      </script>
-
-   
     </body>
 </html>

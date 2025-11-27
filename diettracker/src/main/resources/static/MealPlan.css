@@ -3,6 +3,7 @@
   font-family: "Poppins", sans-serif;
 }
 
+
 #goalList-container {
   align-items: center;
   justify-content: flex-start;
@@ -26,21 +27,6 @@
 
 .goal{
   top: 60px;
-}
-
-.topnav {
-    position: relative;
-    top: 10px;
-    background-color: #00b500ff;
-    overflow: hidden;
-}
-
-.topnav a {
-  padding: 12px 20px;
-  flex: 1 1 auto;
-  text-align: center;
-  border-radius: 8px;
-  transition: background 0.3s, color 0.3s;
 }
 
 /* responsive tweaks */
@@ -86,11 +72,10 @@ form label {
   position: relative;
 }
 
-/* Target the Create Goal button inside the form */
 form#goalForm button,
 form#goalForm input[type="submit"],
 form#goalForm input[type="button"] {
-  background-color: #28a745; /* green */
+  background-color: #28a745; 
   color: white;
   padding: 10px 25px;
   border: none;
@@ -112,6 +97,7 @@ form#goalForm input[type="button"]:hover {
 
 
 form input[type="number"],
+form input[type="text"],
 form input[type="date"],
 form select {
   padding: 12px 20px ;

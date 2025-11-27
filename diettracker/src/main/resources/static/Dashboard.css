@@ -56,28 +56,56 @@ html, body {
     background-color: #04AA6D;
     color: white;
   }
+
+  h1#welcome-txt {
+    position: relative;
+    bottom: 60vh;
+    text-align: center;
+    z-index: 1;
+    color: #00b500ff;
+    font-weight: bold;
+  }
   
    /* Dashboard card */
    .card {
     margin-top: 50px;
     margin-left: 30px;
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-    max-width: 300px; 
-    max-height: 300vh;
+    max-width: 500px; 
+    max-height: 800px;
     text-align: center;
     background-color: #ffffff;
     border-radius: 30px;
+    left: 55vh;
+    position: relative;
+    bottom: 3vh;
+    padding: 10vh;
+  }
+
+  .card p{
+    border: #d2e7df  5px;
+    border-radius: 15px;
+    padding: 10px;
+    background-color: #ffffff;
+    box-shadow: #c0c0c0 0px 1px 15px;
+    margin: 20px;
+  }
+
+  .card p.title{
+    color: #ffffff;
+    font-weight: 900;
+    background-color: #04AA6D;
 
   }
 
 /* Custom styling for profile image */
 .card img[alt="Profile Picture"] {
     border-radius: 50%;
-    border: 3px solid rgb(120, 120, 120);
-    width: 500px;
+    box-shadow: #04AA6D 0px 5px 15px;
+    width: 10vh;
+    border: #04AA6D solid 5px;
     object-fit: cover;
     transition: transform 0.3s ease;
-    size: 100px;
   }
 
   .title {
@@ -149,6 +177,7 @@ html, body {
   border-right: 1px solid #f0f0f0;
 }
 
+ /* Reponsive view */
 @media (max-width: 1200px) {
   .main-container {
     padding: 30px;

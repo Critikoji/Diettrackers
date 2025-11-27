@@ -1,4 +1,14 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const storedUser = JSON.parse(localStorage.getItem("user") || "null");
+    if (!storedUser || !storedUser.userId) {
+        alert("Please log in first.");
+        window.location.href = "Login.html";
+        return;
+    }
+})
+
 document.addEventListener("DOMContentLoaded", function () {
+
     const userData = JSON.parse(localStorage.getItem('user'));
 
     if (userData) {
@@ -13,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
             age--;
         }
 
-        document.getElementById('age').textContent    = 'Age: ' + age;
+        document.getElementById('age').textContent = 'Age: ' + age;
         document.getElementById('gender').textContent = 'Gender: ' + userData.gender;
         document.getElementById('weight').textContent = 'Weight: ' + userData.weight + ' kg';
 

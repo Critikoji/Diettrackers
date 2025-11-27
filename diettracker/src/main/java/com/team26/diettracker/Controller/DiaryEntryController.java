@@ -1,11 +1,20 @@
 package com.team26.diettracker.Controller;
 
 //import com.team26.diettracker.Dto.DiaryEntryRequest;
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.team26.diettracker.Dto.DiaryEntryRequest;
 import com.team26.diettracker.Model.DiaryEntryModel;
 import com.team26.diettracker.Repositories.DiaryEntryRepository;
 import com.team26.diettracker.Utility.ApiResponse;
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/diaryentry")
@@ -18,12 +27,12 @@ public class DiaryEntryController{
 
     // add a diary entry
     @PostMapping("/add")
-    public ApiResponse<Void> addEntry(@RequestBody DiaryEntryModel req){
+    public ApiResponse<DiaryEntryModel> addEntry(@RequestBody DiaryEntryRequest req){ 
         try{
-            boolean success = diaryEntryRepository.addEntry(req);
-            return success ? new ApiResponse<>(true, "Diary entry added") : new ApiResponse<>(false, "failed to add diary entry");
+            DiaryEntryModel entry = diaryEntryRepository.addEntry(req);
+            return entry != null ? new ApiResponse<>(true, "Diary entry added", entry) : new ApiResponse<>(false, "failed to add diary entry", null);
         } catch (Exception e){
-            return new ApiResponse<>(false, "error: " + e.getMessage());
+            return new ApiResponse<>(false, "error: " + e.getMessage(), null);
         }
     }
 
